@@ -1,0 +1,4 @@
+maco==1.4.0  # goflateloader_maco_extractor.py: Extractor class and ExtractorModel (guarded import)
+pefile==2024.8.26  # shared/pe_file.py, shared/payload.py: headers and sections of the loader and of the payload
+capstone==5.0.9  # shared/payload_copy.py, shared/go_program.py: disassembly
+cryptography==50.0.2  # shared/certificate.py: X.509 and PKCS#7 reading; tests/make_fixture.py: the test certificate
