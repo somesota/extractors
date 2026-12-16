@@ -7,8 +7,9 @@ Hex is lowercase, without prefix. Offsets and lengths are numbers. Lists of stri
 |---|---|
 | `version` | `V0`, `V1`, `V2a`, `V2b`, `V2c`, `V2d`, `V2e`, `V2f`, `V2g`, `unknown` (decoded, see below) or `decoder not read` (no payload) |
 | `encryption[0]` | `algorithm`, `constants` of a known decoder, and `key` when it is known exactly |
-| `other.payload` | `file_offset`, `length`, `encoded_sha256`, `sha256`, `architecture`, `trailing_letters`, `padding_matches_key` |
+| `other.payload` | `file_offset`, `length`, `encoded_sha256`, `sha256`, `architecture`, `trailing_letters`, `padding_matches_key`; `trailing_words` only when the bytes after the sections are words in UTF-8 with some that are not ASCII (Factory-v3 form) |
 | `other.padding_rule` | V0: how the number of letters is chosen when it does not come from the key, absent otherwise |
+| `other.key_loaded_before_call` | V0, Factory-v3 form: `true` when the key was read where the call loads it last, in a decoder function of its own. Absent otherwise |
 | `other.cut_bytes` | V0: how many bytes the decoder removes at the end of the payload, absent if none. `other.payload` describes the payload before this cut |
 | `other.key_range` | V2d: `high_and_middle_bytes` and `rotation` from the code, `lowest` and `highest` of the ten keys that fit the number of letters |
 | `other.seeds` | V2e: `stream` and `shuffle`, the first values of the generators, and `cut`, the letters dropped at the end |
@@ -23,6 +24,8 @@ Hex is lowercase, without prefix. Offsets and lengths are numbers. Lists of stri
 | `other.decoy` | `strings` of the harmless program, `set_sha256`, `sketch`. A URL in it is not infrastructure |
 | `other.markers` | the five markers of the build. `extra_steps` is `all`, `none`, some names, or `not visible` |
 | `warnings` | what is missing or partial, with the reason |
+| `binaries[0]` | MACO class only, when a payload was decoded: the payload, `datatype` `payload`. Its SHA-256 is `other.payload.sha256` |
+| `other.parent_tags`, `other.child_tags` | MACO class only, with `binaries`: `packer:goflateloader` for the loader, `unpacker:goflateloader` for the payload |
 
 **Version `unknown`.** Look at `encryption[0].constants`. If it is there, the decoder is a known one, and the markers could not be
 read (`other.markers` is absent) or are those of no known build (`other.markers` is there), or the letters of a V2f or V2g file do not fit its key. If it is absent, the decoder is new, and
@@ -47,6 +50,9 @@ Some V0 files have 512 letters whatever their key: the count is right, `padding_
 `fixed number of letters (512), not key // 10`. This does not weaken the name: the decoder is read in the code and the payload is
 a valid PE file. In the four files seen, the code holds the key itself and not a pointer to it. Three of them also cut the letters
 (`cut_bytes` is 512).
+The Factory-v3 form of V0 ends the payload with words (English, then Chinese in UTF-8; 18 to 72 bytes in the 13 files seen), not
+letters. Their count is `trailing_words`, `padding_matches_key` is absent and `padding_rule` starts with `no letter rule`. This
+does not weaken the name either.
 The letters are never used to find a key. In V2f and V2g, if they do not fit the key, the version is `unknown`, with a warning. Many payloads have 37 bytes of their own before these letters: 4 bytes, the byte
 0x20, 32 bytes, of unknown meaning. They are not counted, even if the last ones are letters. If a payload ends in other letters of
 its own, they are counted: `padding_matches_key` allows for 16, but `lowest` and `highest` of V2d are then too high by 10 for each. V2e removes its letters itself: `not applicable`.
@@ -57,6 +63,8 @@ compared by `high_and_middle_bytes` and `rotation`.
 **Counting.** `decoder not read` is a configuration of the family too: count extractions by `other.payload.sha256`.
 
 ## Limits
+- The payload that is written or sent is the one before any cut (`cut_bytes`) and with its trailing letters or words: the loader
+  itself may map a few bytes less. A payload over the size limit of the service that receives it is lost there, not here.
 - Only the first 50 MB are read. The certificate of a longer file is usually lost: it is at the end.
 - The certificate is read only at the place that the PE header declares. `unreadable signature` means that there is no readable one
   at this place: some files declare a wrong place, and their certificate is elsewhere. `signed` only says that a place is declared.
@@ -70,7 +78,8 @@ compared by `high_and_middle_bytes` and `rotation`.
 - V2f is known on x64 only. The order of its strings is not read from the code: both are tried, and the valid PE file decides.
 - A V2g file that cannot be decoded gives nothing: it has neither the large copy nor the mapping code that `decoder not read` needs.
 - Most V2f files give no junk and no decoy strings, with a warning: no constant text was found for them.
-- Payloads above 32 MB are not read. Reading loops is also limited in work: about 10 MB for steps like those of V2e.
+- A payload is read up to the size of the input that is read (50 MB); the largest seen is 42.5 MB, and it takes about 4 s
+  and 370 MB. Reading loops is also limited in work: about 10 MB for steps like those of V2e.
 - Build, junk and decoy need the Go function table (Go 1.18 or later) and at most 24 MB of code.
 - A string without a proven length is left out, and the field is marked `partial` in a warning. Strings under 3 bytes are left out.
 - `decoder not read` rests on three habits of the mapping code. Another program that uses the same source gives it too.
@@ -80,4 +89,5 @@ It is wider than the extractor, which then decides. A Go program matches when it
 2 KB or more to the heap, or the test of a relocation block size. V2g has none of them and matches by the first state of its stream: a constant with the upper 44 bits of the
 splitmix64 step and other low bits, just before the step itself. The public constants alone never match. A key of 1,048,576 or more
 would not match; those seen are below 1,000,000. Most V2e builds match by the last one alone: one with
-other mapping code would not be selected. A match is not a detection of the family.
+other mapping code would not be selected. The 13 Factory-v3 x64 files match by the divisions (in their decoder function), the
+copy to the heap and the relocation test; the rule did not change in revision 6. A match is not a detection of the family.

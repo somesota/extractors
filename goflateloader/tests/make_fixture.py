@@ -11,6 +11,11 @@ an empty PE file made here.
     v0, v1, v2a, v2b, v2c, v2d, v2e    one loader per known variant, x64, signed; a key byte of 1 is an `inc` or `dec`
     v0_number            v0 whose stack holds the key itself, with 512 letters that its decoder cuts
     v0_no_names          v0 with hashes in place of all the names, and an instruction before the key is used
+    v0_key_before_call   v0 in the Factory-v3 form: the key itself on the stack, loaded last before the call, words after
+                         the payload
+    v0_key_before_call_without_divisions   negative for that form: the called function does not divide by 53 and 97
+    v1_rip_length        v1 whose junk code holds `[rip + length + 1]` after the copy
+    v1_number_length     v1 whose junk code holds the number length + 1 after the copy
     v0_x86               v0 in x86: copy to the heap, the key itself in the code, a decoder that cuts 512 bytes
     x86_not_read         the same loader with the passes of V1, which V1 does not read in this code
     x86_without_habits   negative: x86_not_read without the mapping code
@@ -107,6 +112,9 @@ class Recipe:
     number_key: bool = False  # V0: the key itself on the stack, and a decoder that cuts 512 letters
     with_names: bool = True  # of the functions
     record_bytes: int = 0xB8  # of the header record
+    length_decoy: str = ""  # "rip" or "number": junk code after the copy holds the length + 1 as well
+    key_before_call: bool = False  # V0, Factory-v3 form: the key itself, loaded after the slice, just before the call
+    decoder_divisions: bool = True  # the decoder multiplies by the reciprocals of its divisors
 
     def __post_init__(self) -> None:
         self.constants = self.constants or DEFAULT_CONSTANTS[self.variant]
@@ -247,6 +255,14 @@ def build_payload_with_fixed_letters() -> bytes:
     return build_pe([(b".text", 0x1000, b"\xc3" * 0x1000, 0x60000020)]) + (b"abcXYZ" * 512)[:512]
 
 
+WORDS = "intersexconduplicated".encode() + "阳台区域".encode()  # Factory-v3: English, then Chinese words
+
+
+def build_payload_with_words() -> bytes:
+    """Words after a PE file large enough for its copy to be found, as in the Factory-v3 form (no letters)."""
+    return build_pe([(b".text", 0x1000, b"\xc3" * 0x1000, 0x60000020)]) + WORDS
+
+
 def build_payload_with_record() -> bytes:
     """The same, with the 37 bytes that many payloads have before the random letters. Their last two are letters."""
     record = b"\x01\x02\x03\x04\x20" + bytes(range(0x80, 0x9E)) + b"kF"
@@ -344,6 +360,9 @@ def call_decoder(code: Code, data: Data) -> None:
 def call_v0_decoder(code: Code, data: Data, recipe: Recipe) -> None:
     """The key is reached through a pointer, kept at rsp + 0x90, or is there itself."""
     code.raw("4881ec00100000")  # sub rsp, 0x1000
+    if recipe.key_before_call:
+        call_v0_decoder_with_key_last(code, data)
+        return
     if recipe.number_key:
         code.raw("48c7842490000000" + little_endian_hex(KEY))  # mov qword ptr [rsp + 0x90], key
     else:
@@ -358,6 +377,19 @@ def call_v0_decoder(code: Code, data: Data, recipe: Recipe) -> None:
         code.raw("" if recipe.with_names else "f20f11442440")  # movsd [rsp + 0x40], xmm0
         code.raw("498b38")  # mov rdi, [r8]
     code.raw("bb" + little_endian_hex(len(data.payload)) + "4889d9")  # mov ebx, length; mov rcx, rbx
+    code.call("main.decode")
+
+
+def call_v0_decoder_with_key_last(code: Code, data: Data) -> None:
+    """Factory-v3: key stored before the copy; data, length and capacity loaded, then the key, then the call."""
+    code.raw("48c7842490000000" + little_endian_hex(KEY))  # mov qword ptr [rsp + 0x90], key
+    copy_to_stack(code, data)
+    code.raw("48c7842408010000" + little_endian_hex(len(data.payload)))  # mov qword ptr [rsp + 0x108], length
+    code.raw("48c7842410010000" + little_endian_hex(len(data.payload)))  # mov qword ptr [rsp + 0x110], length
+    code.raw("488b842400010000")  # mov rax, qword ptr [rsp + 0x100]
+    code.raw("488b9c2408010000")  # mov rbx, qword ptr [rsp + 0x108]
+    code.raw("488b8c2410010000")  # mov rcx, qword ptr [rsp + 0x110]
+    code.raw("488bbc2490000000")  # mov rdi, qword ptr [rsp + 0x90]
     code.call("main.decode")
 
 
@@ -521,6 +553,10 @@ def write_main(recipe: Recipe, data: Data) -> bytes:
     elif recipe.with_decoder:
         call_v0_decoder(code, data, recipe) if variant == "V0" else call_decoder(code, data)
         code.raw("4889442420")  # mov [rsp + 0x20], rax
+    if recipe.length_decoy == "rip":  # lea rcx, [rip + length + 1]: an address, not a number
+        code.raw("488d0d" + little_endian_hex(len(data.payload) + 1))
+    if recipe.length_decoy == "number":  # mov ecx, length + 1: a number, with which no valid PE file is decoded
+        code.raw("b9" + little_endian_hex(len(data.payload) + 1))
     code.call("main.steps")
     if recipe.mapping:
         code.raw("488b442420")  # mov rax, [rsp + 0x20]
@@ -571,7 +607,7 @@ def write_decoder(code: Code, recipe: Recipe, data: Data) -> None:
     elif recipe.variant == "chained":
         write_chained_loop(code, len(data.payload))
     else:
-        for divisor in recipe.constants:
+        for divisor in recipe.constants if recipe.decoder_divisions else ():
             divide(code, divisor)
         if recipe.number_key:  # the length that is returned: lea rcx, [rdx - 0x200]; nop; cmp rdx, rcx; jb
             code.raw("488d8a00feffff 90 4839ca 7200")
@@ -714,7 +750,13 @@ def build_all() -> dict[str, bytes]:
         "v0": Recipe("V0"),
         "v0_number": Recipe("V0", number_key=True, payload=build_payload_with_fixed_letters()),
         "v0_no_names": Recipe("V0", with_names=False),
+        "v0_key_before_call": Recipe("V0", key_before_call=True, payload=build_payload_with_words()),
+        "v0_key_before_call_without_divisions": Recipe(
+            "V0", key_before_call=True, payload=build_payload_with_words(), decoder_divisions=False
+        ),
         "v1": Recipe("V1"),
+        "v1_rip_length": Recipe("V1", length_decoy="rip"),
+        "v1_number_length": Recipe("V1", length_decoy="number"),
         "v2a": Recipe("V2a"),
         "v2b": Recipe("V2b"),
         "v2c": Recipe("V2c"),

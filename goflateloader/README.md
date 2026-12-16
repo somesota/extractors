@@ -1,7 +1,8 @@
 # GoFlateLoader config extractor
 
 Reads a Go loader that carries an encoded PE file, and gives its build, payload, key, certificate, junk and decoy strings.
-The file and the payload are read as data: neither is started, nothing is fetched, and the payload is not written.
+The file and the payload are read as data: neither is started and nothing is fetched. The decoded payload is given too:
+on request by the command line (`--unpack`), always by the MACO class (see [The payload](#the-payload)).
 "Flate" is only a part of the public name of the family: no DEFLATE compression is involved.
 
 ## The path
@@ -20,12 +21,25 @@ flowchart TD
   F --> J
 ```
 
+## The payload
+The payload is the file that `other.payload.sha256` names: the decoded bytes as the loader holds them, with what the builder
+put at their end (random letters or words). It is malware, written or sent as data only.
+
+| Run | What happens |
+|---|---|
+| Command line, no option | the config on stdout, nothing written |
+| Command line, `--unpack <directory>` | the same, and the payload in `<directory>/<sha256>` (created if missing, not executable). The place is said on stderr |
+| MACO class (a pipeline such as a Karton service) | always: the payload is the one entry of `binaries` (`datatype` `payload`), and `other` gets `parent_tags` (`packer:goflateloader`) and `child_tags` (`unpacker:goflateloader`). A service that reads `binaries` makes it a child of the loader |
+
+`decoder not read` has no payload: nothing is written, the exit code is still `0`, and the model has neither `binaries` nor the
+two tag lists.
+
 ## The builds
 In a formula, `b` is a byte, `i` its index and `k` the key. Everything is modulo 256.
 
 | Build | File | Told apart by | Decoder | Key |
 |---|---|---|---|---|
-| V0 | `builds/v0.py` | decoder, and the markers of V1 | as V1, but the last two passes are `b - (k>>8)` and `b ^ k ^ i` | stored on the stack before the copy: the key itself, or a pointer to it |
+| V0 | `builds/v0.py` | decoder, and the markers of V1 | as V1, but the last two passes are `b - (k>>8)` and `b ^ k ^ i` | stored on the stack before the copy: the key itself, or a pointer to it. Factory-v3 form: the key itself, loaded last before the call of a decoder function that holds both divisions |
 | V1 | `builds/v1_v2a_v2b.py` | enters the payload with `Syscall(1,2,3,4)` | even `i`: `b - k%53 - 17i`, odd: `b ^ k%97 ^ 31i`; reverse; swap pairs; `b - (k>>8) - 3i`; `b ^ k ^ 5i` | argument of the decoder |
 | V2a | same | `SyscallN()`, constant 0xDEADBEEFCAFEBABE | same | same |
 | V2b | same | as V2a, with an exception handler and an endless wait | same | same |
@@ -44,6 +58,8 @@ built between V2a and V2c. The dates come from the files seen.
 
 **V0 is a provisional name.** The result takes it from `NAME` in `builds/v0.py`. To change it, also change the text: comments, this
 file, `OUTPUT.md`, and the expected results in `tests/dataset.json`. V0 was written from 14 files, 12 x64 and two x86.
+Revision 6 adds the form whose Go module path is `Factory-v3` (13 x64 files, 4 of them DLLs): same five passes in a function of
+its own, key loaded just before the call, no cut, words after the payload (`trailing_words`), no letter rule.
 
 **A decoder that is not in the table** has its steps read in x64 files only. An x86 file with a new decoder gives
 `decoder not read`, with the place of the encoded data.
@@ -61,20 +77,32 @@ file, `OUTPUT.md`, and the expected results in `tests/dataset.json`. V0 was writ
 5. `tests/dataset.json`: the full result of some real files, after a check by other means.
 6. The table above, and in `OUTPUT.md` the row `version` and any new field.
 
+## Changes
+
+| Revision | Date | Change |
+|---|---|---|
+| 7 | 2026-12-16 | The payload is given: `--unpack <directory>` on the command line, a binary of the model in the MACO class, with `parent_tags` and `child_tags`. The config did not change |
+| 6 | 2026-12-16 | V0, Factory-v3 form: the key itself loaded last before the call (after data, length and capacity), taken only if the called function multiplies by both reciprocals of 53 and 97. New fields `key_loaded_before_call` and `payload.trailing_words` (words in UTF-8 after the payload); the letter rule is not applied there (`padding_matches_key` absent, `padding_rule` says why) |
+| 5 | 2026-12-15 | The length of the payload: `[rip + ...]` displacements are no longer taken for it, and when several numbers remain, the others are tried if the first gives no valid PE file or letters that do not fit the key. The size limit of a payload is now that of the input (was 32 MB): a 42.5 MB payload is known |
+| 4 | 2026-12-14 | V0: key as a number on x64, header record 0xC0, a `nop` in the cut, 512 letters shown by `padding_rule`, files without function names |
+| 3 | 2026-12-14 | V2f and V2g (payloads held as digits) |
+
 ## Run
 ```
 cti-team sandbox venv <folder>
 cti-team sandbox run --case <sha256> <folder>/goflateloader_extractor.py samples/open/<sha256>
+cti-team sandbox run --case <sha256> <folder>/goflateloader_extractor.py samples/open/<sha256> --unpack cases/<sha256>/sandbox/out
 cti-team sandbox run <folder>/tests/check_extractor.py [samples/open/<sha256> ...]
-cti-team sandbox run --tool maco <folder> <file> --pretty
+cti-team sandbox run --tool maco <folder> <file> --pretty [--binarydir <directory>]
 ```
-Exit codes of the extractor: `0` extracted, `10` not this family, `2` usage.
+Exit codes of the extractor: `0` extracted, `10` not this family, `2` usage. A sandbox run writes only in the module folder
+and in the `sandbox/` of the case given by `--case`. With `--binarydir`, MACO writes the payload as `<sha256>.cart`.
 
 | Folder | Content |
 |---|---|
 | `builds/` | one file per decoder, and the detection |
 | `shared/` | reading of the PE file, the Go program, its strings and its certificate; the output |
 | `unknown/` | what is tried when no known build matches. To understand a known build, skip it. Start at `fallback.py`, then at the worked example on top of `decoder_reader.py` |
-| `tests/` | generated files (`make_fixture.py`, `make_digit_fixture.py`), the checks, and the expected result of 57 real builds (`dataset.json`) |
+| `tests/` | generated files (`make_fixture.py`, `make_digit_fixture.py`), the checks, and the expected result of 63 real builds (`dataset.json`) |
 
 The fields of the result and the limits are in [OUTPUT.md](OUTPUT.md).

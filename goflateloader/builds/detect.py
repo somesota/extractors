@@ -14,6 +14,7 @@ from ..shared.payload import DecodedPayload
 from ..shared.payload import describe_pe
 from ..shared.payload_copy import EncodedData
 from ..shared.payload_copy import PayloadCopy
+from ..shared.payload_copy import with_other_lengths
 from ..shared.pe_file import PeFile
 from . import v0
 from . import v1_v2a_v2b
@@ -57,14 +58,33 @@ def decode_known_build(
     """Try each decoder on each copy, then the digits: (builds that use it, encoded data, payload), or nothing."""
     for copy in copies:
         for decoder in DECODERS:
-            payload = decode(decoder, copy)
-            if payload:
-                return decoder.BUILDS, copy, payload
+            found = decode_with_best_length(decoder, copy)
+            if found:
+                return decoder.BUILDS, *found
     for reader in DIGIT_READERS:
         found = reader.read_payload(file, copies)
         if found:
             return reader.BUILDS, *found
     return (), None, None
+
+
+def decode_with_best_length(decoder: ModuleType, copy: PayloadCopy) -> Optional[tuple[PayloadCopy, DecodedPayload]]:
+    """The copy with the length read first, unless it gives no valid PE file or letters that do not fit the key.
+
+    The other lengths are then tried, and the first with a valid PE file and letters that fit wins. Without such a
+    length, the first valid PE file is kept, so that a file whose letters never fit the key gives what it gave before.
+    """
+    payload = decode(decoder, copy)
+    if payload and payload.padding_matches_key is not False:
+        return copy, payload
+    first_valid = (copy, payload) if payload else None
+    for other in with_other_lengths(copy):
+        payload = decode(decoder, other)
+        if payload and payload.padding_matches_key is not False:
+            return other, payload
+        if payload and not first_valid:
+            first_valid = (other, payload)
+    return first_valid
 
 
 def decode(decoder: ModuleType, copy: PayloadCopy) -> Optional[DecodedPayload]:

@@ -9,6 +9,7 @@ Exit codes: 0 all checks passed, 1 at least one failed.
 import hashlib
 import json
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -22,6 +23,8 @@ from goflateloader.builds import detect  # noqa: E402
 from goflateloader.builds import v0  # noqa: E402
 from goflateloader.goflateloader_extractor import MAX_INPUT_BYTES  # noqa: E402
 from goflateloader.goflateloader_extractor import extract  # noqa: E402
+from goflateloader.goflateloader_extractor import extract_with_payload  # noqa: E402
+from goflateloader.goflateloader_extractor import write_payload  # noqa: E402
 from goflateloader.shared.certificate import whole_bytes_hex  # noqa: E402
 from goflateloader.shared.digits import CONSTANTS  # noqa: E402
 from goflateloader.shared.junk_and_decoy import SKETCH_SIZE  # noqa: E402
@@ -29,6 +32,7 @@ from goflateloader.shared.junk_and_decoy import describe_strings  # noqa: E402
 from goflateloader.shared.loader_code import HIDDEN_NAMES  # noqa: E402
 from goflateloader.shared.payload import DecodedPayload  # noqa: E402
 from goflateloader.shared.payload import count_trailing_letters  # noqa: E402
+from goflateloader.shared import payload_copy  # noqa: E402
 from goflateloader.shared.payload_copy import PayloadCopy  # noqa: E402
 from goflateloader.shared.payload_copy import disassemble_function  # noqa: E402
 from goflateloader.shared.pe_file import GO_MARKER  # noqa: E402
@@ -92,6 +96,42 @@ def check_v0_without_names(fixtures: dict) -> None:
     for section in (config, expected):
         section["other"]["payload"].pop("file_offset")
     assert config == expected, config
+
+
+def check_v0_key_before_call(fixtures: dict) -> None:
+    """Factory-v3 form: the key loaded last before the call is read, the words are counted, the build keeps its name."""
+    config = extract(fixtures["v0_key_before_call"])
+    payload = make_fixture.build_payload_with_words()
+    other = config["other"]
+    assert config["version"] == v0.NAME, config
+    assert config["encryption"][0]["key"] == f"{make_fixture.KEY:x}"
+    assert other["payload"]["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert other["payload"]["trailing_words"] == len(make_fixture.WORDS)
+    assert other["payload"]["trailing_letters"] == 0
+    assert "padding_matches_key" not in other["payload"]
+    assert other["key_loaded_before_call"] is True
+    assert other["padding_rule"].startswith("no letter rule")
+    assert "key_loaded_before_call" not in extract(fixtures["v0"])["other"]
+    assert "trailing_words" not in extract(fixtures["v0"])["other"]["payload"]
+
+
+def check_key_before_call_needs_the_divisions(fixtures: dict) -> None:
+    """The same call to a function that does not divide by 53 and 97 is not taken for the V0 decoder."""
+    config = extract(fixtures["v0_key_before_call_without_divisions"])
+    assert config is None or (config["version"] != v0.NAME and "key_loaded_before_call" not in config["other"]), config
+
+
+def check_length_decoys(fixtures: dict) -> None:
+    """A wrong length after the copy, as an address or as a number, does not hide the payload."""
+    expected = extract(fixtures["v1"])["other"]["payload"]
+    for name in ("v1_rip_length", "v1_number_length"):
+        payload = extract(fixtures[name])["other"]["payload"]
+        assert (payload["sha256"], payload["length"]) == (expected["sha256"], expected["length"]), name
+
+
+def check_payload_limit(_: dict) -> None:
+    """A copy can be as long as the bytes read: 0x2893160 bytes are copied in one known build."""
+    assert payload_copy.MAX_PAYLOAD_BYTES == MAX_INPUT_BYTES > 0x2893160
 
 
 def check_ninth_field(fixtures: dict) -> None:
@@ -347,6 +387,24 @@ def check_decoder_not_read(fixtures: dict) -> None:
     assert config["other"]["go_build"]["module_path"] == "fixturemodule"
 
 
+def check_payload_is_given(fixtures: dict) -> None:
+    """The payload comes with the config, is the one that the config names, and is written under its SHA-256."""
+    for name in ("v0", "v1", "v2c", "v2e", "v2g", "x86_bare", "new_passes"):
+        config, payload = extract_with_payload(fixtures[name])
+        assert config == extract(fixtures[name]), name
+        assert hashlib.sha256(payload).hexdigest() == config["other"]["payload"]["sha256"], name
+    assert extract_with_payload(fixtures["decoder_not_read"])[1] is None
+    assert extract_with_payload(fixtures["plain_pe"]) == (None, None)
+    config, payload = extract_with_payload(fixtures["v1"])
+    with tempfile.TemporaryDirectory(dir=TESTS) as directory:
+        write_payload(payload, Path(directory) / "new")
+        write_payload(None, Path(directory) / "none")
+        [written] = (Path(directory) / "new").iterdir()
+        assert written.name == config["other"]["payload"]["sha256"] and written.read_bytes() == payload
+        assert not written.stat().st_mode & 0o111
+        assert not (Path(directory) / "none").exists()
+
+
 def check_v2c_needs_a_valid_payload(fixtures: dict) -> None:
     """The copy and the loops together are not enough when the result is not a PE file."""
     broken = fixtures["v2c"].replace(bytes.fromhex("488d34b1"), bytes.fromhex("488d34f1"))  # 4 to 8
@@ -380,7 +438,7 @@ def check_damaged_files(fixtures: dict) -> None:
     steps["v2e"] = (997, 499)  # the slowest, one generator after the other
     steps["chained"] = (997, 499)
     steps |= {"v0": (97, 61), "v0_x86": (97, 61), "x86_not_read": (97, 61)}
-    steps |= {"v0_number": (97, 61), "v0_no_names": (97, 61)}
+    steps |= {"v0_number": (97, 61), "v0_no_names": (97, 61), "v0_key_before_call": (97, 61)}
     steps |= {"v2f": (997, 499), "v2f_three_strings": (997, 499), "v2g": (997, 499), "v2g_x86": (997, 499)}
     for name, (cut_step, overwrite_step) in steps.items():
         data = fixtures[name]
@@ -420,7 +478,11 @@ def main(paths: list) -> int:
         check_payload_without_function_table,
         check_v0_number,
         check_v0_without_names,
+        check_v0_key_before_call,
+        check_key_before_call_needs_the_divisions,
         check_ninth_field,
+        check_length_decoys,
+        check_payload_limit,
         check_v0_x86,
         check_x86_not_read,
         check_digits,
@@ -442,6 +504,7 @@ def main(paths: list) -> int:
         check_second_pe,
         check_new_passes,
         check_decoder_not_read,
+        check_payload_is_given,
         check_v2c_needs_a_valid_payload,
         check_sketch_survives_one_change,
         check_negatives,

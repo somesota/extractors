@@ -40,10 +40,14 @@ def describe_pe(payload: bytes) -> Optional[dict]:
     end_of_sections = max(s.PointerToRawData + s.SizeOfRawData for s in sections)
     if end_of_sections > len(payload) or not entry_point_is_in_a_section(pe):
         return None
-    return {
+    description = {
         "architecture": ARCHITECTURES.get(pe.FILE_HEADER.Machine, f"{pe.FILE_HEADER.Machine:x}"),
         "trailing_letters": count_trailing_letters(payload[end_of_sections:]),
     }
+    trailing_words = count_trailing_words(payload[end_of_sections:])
+    if trailing_words:  # only the Factory-v3 form has them: the other results keep their fields
+        description["trailing_words"] = trailing_words
+    return description
 
 
 def count_trailing_letters(after_sections: bytes) -> int:
@@ -51,6 +55,21 @@ def count_trailing_letters(after_sections: bytes) -> int:
     if len(after_sections) >= RECORD_BYTES and after_sections[4:5] == RECORD_MARK:
         after_sections = after_sections[RECORD_BYTES:]
     return len(after_sections) - len(after_sections.rstrip(string.ascii_letters.encode()))
+
+
+def count_trailing_words(after_sections: bytes) -> int:
+    """Bytes after the sections when they are only words in UTF-8 with some that are not ASCII, else 0.
+
+    The Factory-v3 form ends the payload with English words, then Chinese words (reverse-trace Turn 11, Q6). Random
+    letters are ASCII only, so they are never counted here.
+    """
+    try:
+        text = after_sections.decode("utf-8")
+    except UnicodeDecodeError:
+        return 0
+    if not text or text.isascii() or not text.isalpha():
+        return 0
+    return len(after_sections)
 
 
 def entry_point_is_in_a_section(pe: pefile.PE) -> bool:

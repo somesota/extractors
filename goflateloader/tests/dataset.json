@@ -7496,5 +7496,656 @@
     "key": "14261"
    }
   ]
+ },
+ "03bfcbc06625166fcaf3cba8e60bfb90f90a4f4b331b8b9228b272023cf3ec9f": {
+  "family": "GoFlateLoader",
+  "version": "V2a",
+  "category": [
+   "loader"
+  ],
+  "other": {
+   "go_build": {
+    "build_id": "8WYCKm60mSqe97l86xsJ/Yz7AJ5rnQbNsDpH5wW38/T_Nhmd30x0JrNtpIHE7V/JSOQz27Ik7-cNAjnXner",
+    "version": "go1.21.9",
+    "module_path": "BMqUTGBepn3Y",
+    "settings": [
+     "-buildmode=exe",
+     "-compiler=gc",
+     "-trimpath=true",
+     "CGO_ENABLED=0",
+     "GOAMD64=v1",
+     "GOARCH=amd64",
+     "GOOS=windows"
+    ]
+   },
+   "certificate": {
+    "signed": true,
+    "subject": "CN=Sterling Beacon Holdings,O=Sterling Beacon Holdings,C=US",
+    "serial": "d13e8f65da457083c735ba9283097d36",
+    "sha256": "fab60235961fe1bdfd49d63f9a695c4f93c70c4d5ad096827c987f42b0dad9dd",
+    "not_before": "2026-09-16T09:30:50Z",
+    "not_after": "2027-09-23T09:30:50Z",
+    "valid_days": 372,
+    "issuer_is_subject": true,
+    "own_signature_verifies": false,
+    "subject_key_identifier": "56e24f91f4725124e8c0ccc80db2ff39745a3eae"
+   },
+   "payload": {
+    "file_offset": 3881400,
+    "length": 1444551,
+    "encoded_sha256": "ecf8b2543d5e9a90789332ad6489616b5c862ee2dc4f9e4e808166573e0094d5",
+    "sha256": "5661e80196e421c1fdad072add60635f67dc81cb93215d460ba8f18d21dc15d7",
+    "architecture": "x64",
+    "trailing_letters": 65735,
+    "padding_matches_key": true
+   },
+   "markers": {
+    "handover": "SyscallN()",
+    "extra_steps": "all",
+    "cookie_fallback": true,
+    "exception_handler": false,
+    "endless_wait": false
+   },
+   "junk": {
+    "strings": [
+     " | Status: ",
+     " | Walls: ",
+     "0123456789",
+     "ID: ",
+     "N/A",
+     "captured",
+     "center",
+     "east",
+     "missing",
+     "north",
+     "northeast",
+     "south",
+     "southeast",
+     "southwest",
+     "west"
+    ],
+    "set_sha256": "dfdb1fa904a640cb61c0b091dab153c2dae5c1c3f3c1b099f0d64631f02b05d7",
+    "sketch": [
+     "1e5057df701cb510",
+     "2daa8d4a05dfc643",
+     "30eb5f2059bb8157",
+     "48d2278d84eb667b",
+     "64e605d8ba678918",
+     "6bdb262b0201799a",
+     "76a796208b71779c",
+     "7f692bc6ed459316"
+    ],
+    "copies": 613
+   },
+   "decoy": {
+    "strings": [
+     "  {{.BarA}}{{.BarB}}\n",
+     "%d\n",
+     "15-Puzzle Solvability Analysis\n",
+     "================================\n",
+     "Threshold {{.Threshold}}: sum={{.Value}}\n",
+     "builder write error: %v\n",
+     "hash write error: %v\n",
+     "report",
+     "template build error: %v\n",
+     "template execute error: %v\n",
+     "template parse error: %v\n",
+     "{{end}}",
+     "{{range .Entries}}"
+    ],
+    "set_sha256": "2eb92736be5adf102894e892ee5c727896c657eab52b1d51c43c8ea27d0143de",
+    "sketch": [
+     "3ce57aba0632273e",
+     "5f8bca89e81eb79f",
+     "77586735fbdd33c4",
+     "7b1ced98fab63c1c",
+     "845e91831319e89c",
+     "860743ceac682661",
+     "9cbc7a50ce1e538a",
+     "9e61fbf77a48d213"
+    ]
+   }
+  },
+  "encryption": [
+   {
+    "algorithm": "five byte passes",
+    "usage": "binary",
+    "constants": [
+     "53",
+     "97"
+    ],
+    "key": "a07cd"
+   }
+  ]
+ },
+ "4e4fd07e6abce5dd37c0909e065c81b43686ddfefd6839a15898cb5594a5a813": {
+  "family": "GoFlateLoader",
+  "version": "V2b",
+  "category": [
+   "loader"
+  ],
+  "other": {
+   "go_build": {
+    "build_id": "B1JjoesfIVvhV9fAgjQG/xCDjlzrMY_DQ129U0CfV/jQIb9ml37wkWGphqLuNL/QzuLW0zIP-DxmcybkSs3",
+    "version": "go1.20.1",
+    "module_path": "3locTX",
+    "settings": [
+     "-buildmode=exe",
+     "-compiler=gc",
+     "-trimpath=true",
+     "CGO_ENABLED=0",
+     "GOAMD64=v1",
+     "GOARCH=amd64",
+     "GOOS=windows"
+    ]
+   },
+   "certificate": {
+    "signed": true,
+    "subject": "CN=Aurora Craft Holdings,O=Aurora Craft Holdings,C=US",
+    "serial": "143f8bc90e15ca99890541da541a1010",
+    "sha256": "721d4bac167d102968448a720f3bb1c739ba8877a622e375bc55065afb064f5b",
+    "not_before": "2026-08-26T22:55:06Z",
+    "not_after": "2027-09-02T22:55:06Z",
+    "valid_days": 372,
+    "issuer_is_subject": true,
+    "own_signature_verifies": false,
+    "subject_key_identifier": "e2520908e94bcdb8b54d2156b9881c0a646cb4d3"
+   },
+   "payload": {
+    "file_offset": 5246825,
+    "length": 1457795,
+    "encoded_sha256": "da1373eee683b4146126e6d9868d284f917daebee1043f118db08a3c001dbad2",
+    "sha256": "96f4f82e4c1b6760df8da416e147c129d3717f9e35cd425b3637933aa603fa9a",
+    "architecture": "x64",
+    "trailing_letters": 67715,
+    "padding_matches_key": true
+   },
+   "markers": {
+    "handover": "SyscallN()",
+    "extra_steps": "all",
+    "cookie_fallback": true,
+    "exception_handler": true,
+    "endless_wait": true
+   },
+   "junk": {
+    "strings": [
+     ", average=",
+     ", equalized=",
+     ", max=",
+     ", opens=",
+     ", sensors=",
+     ": equalized=",
+     ": opens=",
+     "Few sensors\n",
+     "Medium sensor count\n",
+     "Mirrored Table (reversed columns):\n",
+     "No fridge door events\n",
+     "Original Table:\n",
+     "Processing fridge door open counts\n",
+     "Sensor ",
+     "Single sensor only\n",
+     "Summary: total_opens=",
+     "zero"
+    ],
+    "set_sha256": "094d6cf2497b7c649cb6e6a9cd894e7c4fc708c3297cdbf0d282c012d0ece364",
+    "sketch": [
+     "09e8d85b6043d80f",
+     "25eb8807bf17ee42",
+     "3204ba4b8b0e1068",
+     "342a2b61db18611c",
+     "3498ecca1dc373e1",
+     "3a92280271df1ad5",
+     "4ccca58830ad52e6",
+     "4daa5e4e24463a0f"
+    ],
+    "copies": 617
+   },
+   "decoy": {
+    "strings": [
+     "    DENTIST APPOINTMENT PACKING REPORT",
+     "%-30s %10d min\n",
+     "--------------------------------------------",
+     "15 + 8 * 2 - (3 + 1)",
+     "<appointment>",
+     "============================================",
+     "Bits set in start record: %d\n",
+     "CSV error: %v\n",
+     "CSV flush error: %v\n",
+     "CSV summary:",
+     "Capacity as duration: %v\n",
+     "Complex magnitude: %.2f\n",
+     "Count",
+     "Day",
+     "Expression '%s' = %d\n",
+     "Expression error: %v\n",
+     "Friday",
+     "HTML escaped tag: %s\n",
+     "JSON error: %v\n",
+     "JSON: %s\n",
+     "Monday",
+     "Monday total capacity: %d slots\n",
+     "Packing analysis complete.",
+     "Records: {{.Count}}",
+     "Start record as hex (little-endian): %s\n",
+     "Starting record (SHA-1 twist): %d\n",
+     "TOTAL SCHEDULED",
+     "Template execute error: %v\n",
+     "Template parse error: %v\n",
+     "Thursday",
+     "Tuesday",
+     "URL query: %s\n",
+     "UTF-8 rune count in 'patient': %d\n",
+     "Wednesday",
+     "day",
+     "division by zero",
+     "insufficient operands",
+     "invalid character in expression",
+     "invalid expression",
+     "lparen",
+     "mismatched parentheses",
+     "number",
+     "operator",
+     "patient",
+     "rparen",
+     "slot",
+     "start",
+     "summary",
+     "total"
+    ],
+    "set_sha256": "9c36520e00b628ffe1efddfbfa553e564ff048ad4858783aa73dc94947196934",
+    "sketch": [
+     "06e55b633481f7bb",
+     "0e139c7754605ffc",
+     "11239872d178729a",
+     "12886f9d00055adf",
+     "135ccba7195c9528",
+     "17798017a0aa7913",
+     "2193b39178156be2",
+     "21d29575d799d597"
+    ]
+   }
+  },
+  "encryption": [
+   {
+    "algorithm": "five byte passes",
+    "usage": "binary",
+    "constants": [
+     "53",
+     "97"
+    ],
+    "key": "a5522"
+   }
+  ]
+ },
+ "ec289ea419e078cec42b2d3e0692c03a1ee406e568459c03d859e5497ed42acb": {
+  "family": "GoFlateLoader",
+  "version": "V2c",
+  "category": [
+   "loader"
+  ],
+  "other": {
+   "go_build": {
+    "build_id": "OV1l4QFmnAbhGHn9mrMX/9C9nfT6AhA4HqFOA_cxL/daLWAlpjpaFL6U9kML3H/gk2c02Q6h2aQSoC-HdjL",
+    "version": "go1.23.1",
+    "module_path": "ZenithWorksHoldings",
+    "settings": [
+     "-buildmode=exe",
+     "-compiler=gc",
+     "-trimpath=true",
+     "CGO_ENABLED=0",
+     "GOAMD64=v1",
+     "GOARCH=amd64",
+     "GOOS=windows"
+    ]
+   },
+   "certificate": {
+    "signed": true,
+    "subject": "CN=Zenith Works Holdings,O=Zenith Works Holdings,C=US",
+    "serial": "545eae9802e06dbaa515805b64fd6d3a",
+    "sha256": "cc884a28e241d0988827bb54bec7003e4629585e71abec593edafc251c707af7",
+    "not_before": "2026-10-13T02:22:55Z",
+    "not_after": "2027-10-20T02:22:55Z",
+    "valid_days": 372,
+    "issuer_is_subject": true,
+    "own_signature_verifies": false,
+    "subject_key_identifier": "6a16ab25fbc6d7063df1b4bfeece1bf736d167ba"
+   },
+   "payload": {
+    "file_offset": 4601638,
+    "length": 42545518,
+    "encoded_sha256": "d1541f4eb8f643236d61ec3426ee29bfcb4fddb29fa8311cc2378e1a925bc32f",
+    "sha256": "d8c889a20776427aacf7bf80bd6a213b58ee8b60967b62ede3d3588691e1233d",
+    "architecture": "x64",
+    "trailing_letters": 49204,
+    "padding_matches_key": true
+   },
+   "markers": {
+    "handover": "SyscallN()",
+    "extra_steps": "all",
+    "cookie_fallback": false,
+    "exception_handler": false,
+    "endless_wait": false
+   },
+   "junk": {
+    "strings": [
+     ".....\n",
+     "first differences\n",
+     "next grid\n",
+     "sequence\n"
+    ],
+    "set_sha256": "e2e5ed61d6fc41c4afd625c659bebe0949a666851e622bea93cc77380f90c5e6",
+    "sketch": [
+     "44b6fac273af0b18",
+     "46a2579debbe7b10",
+     "7e6f8ac764b179af",
+     "817c8bfd6f0d1b6d"
+    ],
+    "copies": 685
+   },
+   "decoy": {
+    "strings": [
+     "%s  %s  %s\n",
+     ".shell",
+     "deny",
+     "grant",
+     "quota",
+     "slot-%d",
+     "table",
+     "unreachable"
+    ],
+    "set_sha256": "445dbb8437522d74f26bd5eb1fd38c0c223956c7dea8233614ab7df992b9f62e",
+    "sketch": [
+     "0d4fc4a78d3706ed",
+     "18a57b0239b040c6",
+     "3026a0ca485e5831",
+     "3492ad65d05a973f",
+     "5e6017027437e595",
+     "624c34375d0e5ed7",
+     "b878a6801d9a9e68",
+     "ec7b0b797c54859c"
+    ]
+   }
+  },
+  "warnings": [
+   {
+    "message": "decoy: partial, 1 of 11 strings have no proven length"
+   }
+  ],
+  "encryption": [
+   {
+    "algorithm": "five byte passes",
+    "usage": "binary",
+    "constants": [
+     "31",
+     "13",
+     "7"
+    ],
+    "key": "7820d"
+   }
+  ]
+ },
+ "68ced9d7c1b1ff8ffb5f56c7d3f849d4fd16a1b95324426811424b40043d6d25": {
+  "family": "GoFlateLoader",
+  "version": "V0",
+  "category": [
+   "loader"
+  ],
+  "other": {
+   "go_build": {
+    "build_id": "2etpsjLibe1xcDSVIMWX/sqGMJffGMwvp6UhAOwRx/ZqGp5eznrpgpumG_RW1p/HMGNwmLIlypqZTRgAGuf",
+    "version": "go1.25.9",
+    "module_path": "Factory-v3/builder/temp/2790a036b71329da69d111ab786aed22",
+    "settings": [
+     "-buildmode=exe",
+     "-compiler=gc",
+     "-trimpath=true",
+     "CGO_ENABLED=0",
+     "DefaultGODEBUG=containermaxprocs=0,decoratemappings=0,tlssha1=1,updatemaxprocs=0,x509sha256skid=0",
+     "GOAMD64=v1",
+     "GOARCH=amd64",
+     "GOOS=windows"
+    ]
+   },
+   "certificate": {
+    "signed": true
+   },
+   "payload": {
+    "file_offset": 994674,
+    "length": 645703,
+    "encoded_sha256": "54ab1e789bc89d417ddecb1aa034015df07e68666cd4ebb6a6baf02c3d9f95a7",
+    "sha256": "7948c9024c9e88409d986ea09a6345320b75d20c04a50e0c545f53add111da8b",
+    "architecture": "x64",
+    "trailing_letters": 0,
+    "trailing_words": 71
+   },
+   "key_loaded_before_call": true,
+   "padding_rule": "no letter rule: this form ends the payload with words (payload.trailing_words)",
+   "markers": {
+    "handover": "Syscall(1,2,3,4)",
+    "extra_steps": "none",
+    "cookie_fallback": false,
+    "exception_handler": false,
+    "endless_wait": false
+   },
+   "junk": {
+    "strings": [
+     "payload"
+    ],
+    "set_sha256": "239f59ed55e737c77147cf55ad0c1b030b6d7ee748a7426952f9b852d5a935e5",
+    "sketch": [
+     "239f59ed55e737c7"
+    ],
+    "copies": 16
+   },
+   "decoy": {
+    "strings": [
+     "V100016",
+     "V100025",
+     "V141516",
+     "V202122",
+     "V606162",
+     "placeholder"
+    ],
+    "set_sha256": "479afd4bac8378a0c5cf2d50577124695d22d1ced88a92c7d2ee189ff5071151",
+    "sketch": [
+     "0220f5d7d576056a",
+     "4097889236a2af26",
+     "4b3b1a2f19566320",
+     "76326e5b8f79d867",
+     "d7a1fa170e97eeeb",
+     "f3d3a77094b8e4c1"
+    ]
+   }
+  },
+  "warnings": [
+   {
+    "message": "certificate: 0 code signing certificates, one expected"
+   }
+  ],
+  "encryption": [
+   {
+    "algorithm": "five byte passes",
+    "usage": "binary",
+    "constants": [
+     "53",
+     "97"
+    ],
+    "key": "13ee5"
+   }
+  ]
+ },
+ "3c3f12531045b7eedfe25e0f291d4792b0d8c8366f8de043e2fa8ecf34ccb913": {
+  "family": "GoFlateLoader",
+  "version": "V0",
+  "category": [
+   "loader"
+  ],
+  "other": {
+   "go_build": {
+    "build_id": "qLj1lBnp3phwAH7bce1a/MBKgtmnTc1ohvP4Pscf0/ymb7AptDF__IW2pGzHrA/4QrE9Dt3TTPGOQm7lAZ_",
+    "version": "go1.24.5",
+    "module_path": "Factory-v3/builder/temp/e605854b516994b277efcdbbd4808827",
+    "settings": [
+     "-buildmode=exe",
+     "-compiler=gc",
+     "-trimpath=true",
+     "CGO_ENABLED=0",
+     "GOAMD64=v1",
+     "GOARCH=amd64",
+     "GOOS=windows"
+    ]
+   },
+   "certificate": {
+    "signed": true
+   },
+   "payload": {
+    "file_offset": 1180849,
+    "length": 632379,
+    "encoded_sha256": "99e3e64e2dc7951fee7258fc02c467bbe50e86c5fdf06c7a16891ce8bcb141f8",
+    "sha256": "fbb9a4dd0cb1a1a33b30e28e1190f0ea6704377d0ef5a5877f2b7c667ac0c53c",
+    "architecture": "x64",
+    "trailing_letters": 0,
+    "trailing_words": 59
+   },
+   "key_loaded_before_call": true,
+   "padding_rule": "no letter rule: this form ends the payload with words (payload.trailing_words)",
+   "markers": {
+    "handover": "Syscall(1,2,3,4)",
+    "extra_steps": "none",
+    "cookie_fallback": false,
+    "exception_handler": false,
+    "endless_wait": false
+   }
+  },
+  "warnings": [
+   {
+    "message": "certificate: 0 code signing certificates, one expected"
+   },
+   {
+    "message": "junk: no string found"
+   },
+   {
+    "message": "decoy: no string found"
+   }
+  ],
+  "encryption": [
+   {
+    "algorithm": "five byte passes",
+    "usage": "binary",
+    "constants": [
+     "53",
+     "97"
+    ],
+    "key": "1772e"
+   }
+  ]
+ },
+ "b8b5f6991a3a61083461d5269245bebf28b90934c328848ba8c1e084a5a6216c": {
+  "family": "GoFlateLoader",
+  "version": "V0",
+  "category": [
+   "loader"
+  ],
+  "other": {
+   "go_build": {
+    "build_id": "Jw8DXi9WahjMB1MIgDDX/gsCdEQj3BwHCG5Teu5JB/1QUc4ZVgmVlorhFbzBQ9/AXSTtwpCtM3QVsADpRlR",
+    "version": "go1.25.9",
+    "module_path": "Factory-v3/builder/temp/cdc2b752020faa8a59a597f4db80e654",
+    "settings": [
+     "-buildmode=c-shared",
+     "-compiler=gc",
+     "-trimpath=true",
+     "CGO_ENABLED=1",
+     "DefaultGODEBUG=containermaxprocs=0,decoratemappings=0,tlssha1=1,updatemaxprocs=0,x509sha256skid=0",
+     "GOAMD64=v1",
+     "GOARCH=amd64",
+     "GOOS=windows"
+    ]
+   },
+   "certificate": {
+    "signed": true
+   },
+   "payload": {
+    "file_offset": 1110972,
+    "length": 645700,
+    "encoded_sha256": "6b98834b81f771440bf32b150cfcd3aae27c1ea44754e22ff2d5c16ff3da4e9f",
+    "sha256": "fda87762d10af92ae629b7cfe38e181d58204cbe8ba0c3c94b88a4d478c7fbca",
+    "architecture": "x64",
+    "trailing_letters": 0,
+    "trailing_words": 68
+   },
+   "key_loaded_before_call": true,
+   "padding_rule": "no letter rule: this form ends the payload with words (payload.trailing_words)",
+   "markers": {
+    "handover": "Syscall(1,2,3,4)",
+    "extra_steps": "none",
+    "cookie_fallback": false,
+    "exception_handler": false,
+    "endless_wait": false
+   },
+   "decoy": {
+    "strings": [
+     "ACGTACGT",
+     "V100016",
+     "V100017",
+     "V100018",
+     "V100025",
+     "V100026",
+     "V100065",
+     "V100066",
+     "V100067",
+     "V100070",
+     "V100071",
+     "V100072",
+     "V100073",
+     "V100074",
+     "V100090",
+     "V101114",
+     "V101160",
+     "V141516",
+     "V818283",
+     "V828384",
+     "V990011",
+     "buffer",
+     "downlink",
+     "index",
+     "key1",
+     "key2",
+     "payload",
+     "primary",
+     "sync"
+    ],
+    "set_sha256": "21a7475a66fc991ccc73e7f271128428040d1ac54b8b9b89e9f4f445f7355c60",
+    "sketch": [
+     "13623ced09c563a2",
+     "1bc04b5291c26a46",
+     "239f59ed55e737c7",
+     "23fce44a9c27d17c",
+     "26fd026407d4fc83",
+     "4b3b1a2f19566320",
+     "4b805caca88d8711",
+     "546b372a564e6d3d"
+    ]
+   }
+  },
+  "warnings": [
+   {
+    "message": "certificate: 0 code signing certificates, one expected"
+   },
+   {
+    "message": "junk: no string found"
+   }
+  ],
+  "encryption": [
+   {
+    "algorithm": "five byte passes",
+    "usage": "binary",
+    "constants": [
+     "53",
+     "97"
+    ],
+    "key": "b0b9"
+   }
+  ]
  }
 }

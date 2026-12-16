@@ -2,6 +2,8 @@
 """MACO wrapper of the GoFlateLoader config extractor. Static only.
 
 Thin adapter: the extraction starts in ``goflateloader_extractor.py`` beside this file, which also runs alone.
+The decoded payload goes with the configuration, as a binary of the model: a service that reads `binaries` gets it as a
+child of the loader, with no option to set.
 """
 
 from typing import Any, BinaryIO
@@ -15,10 +17,12 @@ except ImportError:
 
 from .goflateloader_extractor import FAMILY
 from .goflateloader_extractor import MAX_INPUT_BYTES
-from .goflateloader_extractor import extract
+from .goflateloader_extractor import extract_with_payload
 
 AUTHOR = "somesota"
-LAST_MODIFIED = "2026-12-14"
+PARENT_TAGS = ["packer:goflateloader"]  # for the loader, when its payload is given
+CHILD_TAGS = ["unpacker:goflateloader"]  # for the payload
+LAST_MODIFIED = "2026-12-16"
 # Wider than the extractor on purpose: a copy, a call or a size test alone may be ordinary Go code, and the extractor then
 # returns nothing. A copy to the heap counts only from 2 KB: its number of quadwords must reach 0x100.
 YARA_RULE = r"""
@@ -28,7 +32,7 @@ rule goflateloader
         description = "Go loader that decodes an embedded PE with byte passes: its two divisions, the call of the decoder, a large copy to the heap, its relocation code, or the first state of its stream"
     strings:
         $go = "\xff Go buildinf:"
-        // modulo 53, then modulo 97, as multiplications by the reciprocal
+        // modulo 53, then modulo 97, as multiplications by the reciprocal (also in the decoder function of the Factory-v3 form)
         $divisions_x64 = { D5 04 E3 AD EC 73 48 4D [0-200] E9 A8 C0 17 57 3F E8 A8 }
         $divisions_x86 = { ED 73 48 4D [0-200] AC 1F 74 54 }
         // copy of the payload to the stack, then address, length and key as arguments, then the call
@@ -52,7 +56,7 @@ rule goflateloader
 
 
 class GoFlateLoader(Extractor):
-    """GoFlateLoader: Go build, payload, certificate, junk, decoy and variant of the loader. Revision 4 of this date."""
+    """GoFlateLoader: Go build, payload, certificate, junk, decoy and variant of the loader; the payload as a binary. Revision 7."""
 
     family = FAMILY
     author = AUTHOR
@@ -61,5 +65,11 @@ class GoFlateLoader(Extractor):
     yara_rule = YARA_RULE
 
     def run(self, stream: BinaryIO, matches: list) -> Any:
-        config = extract(stream.read(MAX_INPUT_BYTES + 1))
-        return None if config is None else ExtractorModel.model_validate(config)
+        config, payload = extract_with_payload(stream.read(MAX_INPUT_BYTES + 1))
+        if config is None:
+            return None
+        model = ExtractorModel.model_validate(config)
+        if payload:
+            model.other.update({"parent_tags": PARENT_TAGS, "child_tags": CHILD_TAGS})
+            model.binaries = [ExtractorModel.Binary(datatype="payload", data=payload)]
+        return model

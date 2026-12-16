@@ -3,9 +3,12 @@
     lea rsi, [payload + head] ; mov ecx, count ; rep movsq
 
 The first bytes (the head, 0 to 16) are stored apart, so the copy starts after them. The length of the whole payload is
-a number in the code that follows: it tells how long the head is.
+a number in the code that follows: it tells how long the head is. Junk code can hold a number that looks like it, as the
+displacement of a `[rip + ...]` operand: those are not lengths. When several numbers remain, the largest is tried first
+and the others are kept: the decoders try them when the first gives no valid payload (builds/detect.py).
 """
 
+import dataclasses
 import hashlib
 import re
 from dataclasses import dataclass
@@ -16,6 +19,7 @@ from typing import Optional
 import capstone
 
 from .payload import describe_pe
+from .pe_file import MAX_INPUT_BYTES
 from .pe_file import PeFile
 
 # lea rsi, [source] ; mov ecx, count ; rep movsq (x64) or movsd (x86)
@@ -26,7 +30,8 @@ LARGE_COPY = {
 }
 MAX_COPIES = 16  # the known builds have one or two
 MAX_FUNCTION_BYTES = 128 * 1024  # code read after a copy: the rest of its function
-MAX_PAYLOAD_BYTES = 32 * 1024 * 1024
+MAX_PAYLOAD_BYTES = MAX_INPUT_BYTES  # the copy comes from the bytes read, so it cannot be longer; a 42.5 MB one is known
+RIP_DISPLACEMENT = re.compile(r"\[rip [+-] 0x[0-9a-f]+\]")  # an address in the code, not a number it uses
 MAX_HEAD_BYTES = 16
 
 
@@ -48,6 +53,7 @@ class PayloadCopy(EncodedData):
     instructions: list  # (address, size, mnemonic, operands)
     listing: str  # the same as text, one instruction per line, without the `nop`
     file: PeFile
+    other_lengths: tuple = ()  # other numbers in the code that could be the length, largest first
 
 
 def find_payload_copies(file: PeFile) -> list[PayloadCopy]:
@@ -65,12 +71,14 @@ def read_copies(file: PeFile) -> Iterator[PayloadCopy]:
             after_copy = code[match.end() : match.end() + MAX_FUNCTION_BYTES]
             instructions = disassemble_function(after_copy, start + match.end(), file.word)
             listing = "".join(f"{i[2]} {i[3]}\n" for i in instructions if i[2] != "nop")
-            length = read_payload_length(listing, copied_bytes) or copied_bytes
+            length, *other_lengths = read_payload_lengths(listing, copied_bytes) or [copied_bytes]
             data_address = copied_from - (length - copied_bytes)
             data = file.read(data_address, length) if length <= MAX_PAYLOAD_BYTES else b""
             if data:
                 address = start + match.start()
-                yield PayloadCopy(address, data_address, data, copied_from, copied_bytes, instructions, listing, file)
+                yield PayloadCopy(
+                    address, data_address, data, copied_from, copied_bytes, instructions, listing, file, tuple(other_lengths)
+                )
 
 
 def disassemble_function(code: bytes, address: int, word: int) -> list:
@@ -88,9 +96,19 @@ def numbers_in(listing: str) -> set[int]:
     return {int(text, 16) for text in re.findall(r"\b0x[0-9a-f]+\b", listing)}
 
 
-def read_payload_length(listing: str, copied_bytes: int) -> Optional[int]:
-    """The largest number in the code that is the copied length plus a head. Length - 1 is often there too."""
-    return max((n for n in numbers_in(listing) if 0 <= n - copied_bytes <= MAX_HEAD_BYTES), default=None)
+def read_payload_lengths(listing: str, copied_bytes: int) -> list[int]:
+    """The numbers in the code that are the copied length plus a head, largest first. Length - 1 is often there too."""
+    numbers = numbers_in(RIP_DISPLACEMENT.sub("", listing))
+    return sorted((n for n in numbers if 0 <= n - copied_bytes <= MAX_HEAD_BYTES), reverse=True)
+
+
+def with_other_lengths(copy: PayloadCopy) -> Iterator[PayloadCopy]:
+    """The same copy with each other possible length: the head before the copied bytes is then shorter or longer."""
+    for length in copy.other_lengths:
+        data_address = copy.copied_from - (length - copy.copied_bytes)
+        data = copy.file.read(data_address, length)
+        if len(data) == length:
+            yield dataclasses.replace(copy, data_address=data_address, data=data, other_lengths=())
 
 
 def find_plain_pe_files(file: PeFile, copies: list[PayloadCopy]) -> list[dict]:

@@ -32,21 +32,23 @@ MAX_LOOPS_FOLLOWED = 100  # in the whole file; each takes about 0.03 s
 MAX_WORK_BYTES = 256 * 1024 * 1024  # length of the payload times cost of its steps, in the whole file
 
 
-def read_unknown_loader(file: PeFile, copies: list[PayloadCopy], warnings: list) -> Optional[dict]:
-    """A config of version "unknown" (decoded) or "decoder not read" (not decoded), or None for another program."""
+def read_unknown_loader(
+    file: PeFile, copies: list[PayloadCopy], warnings: list
+) -> tuple[Optional[dict], Optional[bytes]]:
+    """A config of version "unknown" with its payload, or "decoder not read" without one, or None for another program."""
     if GO_MARKER not in file.data or not (copies or tests_for_mz(file)):
-        return None
+        return None, None
     readings = read_decoders(file, copies)
     for reading in readings:
         payload = apply_steps(reading)
         if payload:
             warnings.append("decoder: not a known one, its steps were read from the code")
             sections = describe_decoded_loader(file, copies, reading.copy, payload, warnings)
-            return build_config("unknown", sections, warnings, payload)
+            return build_config("unknown", sections, warnings, payload), payload.data
     program = GoProgram(file)
     if not maps_a_pe_file(program):
-        return None
-    return describe_unread_loader(file, program, find_decoder(program), copies, readings, warnings)
+        return None, None
+    return describe_unread_loader(file, program, find_decoder(program), copies, readings, warnings), None
 
 
 def find_decoder(program: GoProgram) -> Optional[Function]:

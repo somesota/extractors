@@ -1,13 +1,14 @@
 # somesota extractors
 
 Malware config extractors in the [MACO](https://github.com/CybercentreCanada/Maco) format, one folder per family.
-Each extractor reads a file as data only: it does not run the file, fetch anything, or write a decoded payload to disk.
+Each extractor reads a file as data only: it does not run the file or fetch anything. A decoded payload is written to disk
+only when the command line asks for it, and is handed to MACO as a binary of the model.
 
 ## Families
 
 | Folder | Family | Reads |
 |---|---|---|
-| [`goflateloader/`](goflateloader/) | GoFlateLoader, a Go loader that carries an encoded PE file | build, payload, key, certificate, junk and decoy strings |
+| [`goflateloader/`](goflateloader/) | GoFlateLoader, a Go loader that carries an encoded PE file | build, payload, key, certificate, junk and decoy strings; the decoded payload itself |
 
 Each folder has its own `README.md` (how it works, how to add a build), `OUTPUT.md` (the fields of the result and its limits),
 `requirements.txt` and `tests/`.
