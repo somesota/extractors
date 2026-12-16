@@ -25,7 +25,8 @@ Hex is lowercase, without prefix. Offsets and lengths are numbers. Lists of stri
 | `other.markers` | the five markers of the build. `extra_steps` is `all`, `none`, some names, or `not visible` |
 | `warnings` | what is missing or partial, with the reason |
 | `binaries[0]` | MACO class only, when a payload was decoded: the payload, `datatype` `payload`. Its SHA-256 is `other.payload.sha256` |
-| `other.parent_tags`, `other.child_tags` | MACO class only, with `binaries`: `packer:goflateloader` for the loader, `unpacker:goflateloader` for the payload |
+| `other.parent_tags` | MACO class only, the tags of the loader: `packer:goflateloader` with `binaries`, `family:goflateloader` always, then for a known build `version:<build in lower case>` and its `loading:` and `recipe:` tags (README, [The tags](README.md#the-tags)). `unknown` and `decoder not read` get no version tag |
+| `other.child_tags` | MACO class only, with `binaries`: `unpacker:goflateloader` for the payload |
 
 **Version `unknown`.** Look at `encryption[0].constants`. If it is there, the decoder is a known one, and the markers could not be
 read (`other.markers` is absent) or are those of no known build (`other.markers` is there), or the letters of a V2f or V2g file do not fit its key. If it is absent, the decoder is new, and

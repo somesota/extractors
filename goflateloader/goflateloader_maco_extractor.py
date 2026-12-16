@@ -3,7 +3,8 @@
 
 Thin adapter: the extraction starts in ``goflateloader_extractor.py`` beside this file, which also runs alone.
 The decoded payload goes with the configuration, as a binary of the model: a service that reads `binaries` gets it as a
-child of the loader, with no option to set.
+child of the loader, with no option to set. The MWDB tags of the loader and of the payload go in `other`, as
+`parent_tags` and `child_tags`: see `loader_tags`.
 """
 
 from typing import Any, BinaryIO
@@ -22,6 +23,24 @@ from .goflateloader_extractor import extract_with_payload
 AUTHOR = "somesota"
 PARENT_TAGS = ["packer:goflateloader"]  # for the loader, when its payload is given
 CHILD_TAGS = ["unpacker:goflateloader"]  # for the payload
+# The tags of a build: how it loads its payload and which decoder it uses. As on the files already in MWDB (data-trace of
+# case 21768f84, 2026-12-16). `loading:` follows the handover of builds/detect.py (l1 Syscall(1,2,3,4), l2 SyscallN(),
+# l3 V2g), `recipe:` the decoder file of builds/ (r2: the digits of V2f and V2g). A new build needs its row here.
+VARIANT_TAGS = {
+    "V0":  ("loading:l1", "recipe:r0"),
+    "V1":  ("loading:l1", "recipe:r1"),
+    "V2a": ("loading:l2", "recipe:r1"),
+    "V2b": ("loading:l2", "recipe:r1"),
+    "V2c": ("loading:l2", "recipe:r3"),
+    "V2d": ("loading:l2", "recipe:r4"),
+    "V2e": ("loading:l2", "recipe:r5"),
+    "V2f": ("loading:l2", "recipe:r2"),
+    "V2g": ("loading:l3", "recipe:r2"),
+}  # fmt: skip
+# The kinds of loader tags that the extractor gives. `family` is on by the user's decision of 2026-12-16, against the lab's
+# registry/mwdb-tags.md as it was written then (a family tag from the report only). Remove it here to turn it off.
+LOADER_TAG_KINDS = ("family", "version", "loading", "recipe")
+FAMILY_TAG = f"family:{FAMILY.lower()}"
 LAST_MODIFIED = "2026-12-16"
 # Wider than the extractor on purpose: a copy, a call or a size test alone may be ordinary Go code, and the extractor then
 # returns nothing. A copy to the heap counts only from 2 KB: its number of quadwords must reach 0x100.
@@ -55,8 +74,25 @@ rule goflateloader
 """
 
 
+def loader_tags(version: str, payload_given: bool) -> list:
+    """The MWDB tags of the loader: `packer:` when its payload is given, then those of LOADER_TAG_KINDS.
+
+    `version:`, `loading:` and `recipe:` are given only for a build of VARIANT_TAGS. `unknown`, `decoder not read` or a
+    name without a row give none of them: no version tag is made up. The family tag does not depend on the version.
+    """
+    tags = list(PARENT_TAGS) if payload_given else []
+    if "family" in LOADER_TAG_KINDS:
+        tags.append(FAMILY_TAG)
+    if version not in VARIANT_TAGS:
+        return tags
+    loading, recipe = VARIANT_TAGS[version]
+    kinds = {"version": f"version:{version.lower()}", "loading": loading, "recipe": recipe}
+    tags += [tag for kind, tag in kinds.items() if kind in LOADER_TAG_KINDS]
+    return tags
+
+
 class GoFlateLoader(Extractor):
-    """GoFlateLoader: Go build, payload, certificate, junk, decoy and variant of the loader; the payload as a binary. Revision 7."""
+    """GoFlateLoader: Go build, payload, certificate, junk, decoy and variant of the loader; the payload as a binary; the tags of the loader. Revision 8."""
 
     family = FAMILY
     author = AUTHOR
@@ -69,7 +105,10 @@ class GoFlateLoader(Extractor):
         if config is None:
             return None
         model = ExtractorModel.model_validate(config)
+        parent_tags = loader_tags(config["version"], bool(payload))
+        if parent_tags:  # the loader is described whether or not its payload was decoded; empty only without `family`
+            model.other["parent_tags"] = parent_tags
         if payload:
-            model.other.update({"parent_tags": PARENT_TAGS, "child_tags": CHILD_TAGS})
+            model.other["child_tags"] = CHILD_TAGS
             model.binaries = [ExtractorModel.Binary(datatype="payload", data=payload)]
         return model

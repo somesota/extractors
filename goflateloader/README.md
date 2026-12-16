@@ -29,10 +29,38 @@ put at their end (random letters or words). It is malware, written or sent as da
 |---|---|
 | Command line, no option | the config on stdout, nothing written |
 | Command line, `--unpack <directory>` | the same, and the payload in `<directory>/<sha256>` (created if missing, not executable). The place is said on stderr |
-| MACO class (a pipeline such as a Karton service) | always: the payload is the one entry of `binaries` (`datatype` `payload`), and `other` gets `parent_tags` (`packer:goflateloader`) and `child_tags` (`unpacker:goflateloader`). A service that reads `binaries` makes it a child of the loader |
+| MACO class (a pipeline such as a Karton service) | always: the payload is the one entry of `binaries` (`datatype` `payload`), `other.parent_tags` starts with `packer:goflateloader` and `other.child_tags` is `unpacker:goflateloader`. A service that reads `binaries` makes it a child of the loader |
 
-`decoder not read` has no payload: nothing is written, the exit code is still `0`, and the model has neither `binaries` nor the
-two tag lists.
+`decoder not read` has no payload: nothing is written, the exit code is still `0`, and the model has neither `binaries` nor
+`child_tags`.
+
+## The tags
+The MACO class gives the MWDB tags of the loader in `other.parent_tags`, whether or not the payload was decoded: they describe
+the loader. `goflateloader_maco_extractor.py` holds the only table (`VARIANT_TAGS`) and the kinds that are given
+(`LOADER_TAG_KINDS`).
+
+| Version | `other.parent_tags` |
+|---|---|
+| a build of the table, payload decoded | `packer:goflateloader`, `family:goflateloader`, `version:<build in lower case>`, its `loading:` and `recipe:` |
+| `unknown` (payload decoded) | `packer:goflateloader`, `family:goflateloader`: no version tag is made up |
+| `decoder not read` (no payload) | `family:goflateloader` only |
+
+| Build | `loading:` | `recipe:` |
+|---|---|---|
+| V0 | `l1` | `r0` |
+| V1 | `l1` | `r1` |
+| V2a, V2b | `l2` | `r1` |
+| V2c | `l2` | `r3` |
+| V2d | `l2` | `r4` |
+| V2e | `l2` | `r5` |
+| V2f | `l2` | `r2` |
+| V2g | `l3` | `r2` |
+
+`loading:` follows the handover (l1 `Syscall(1,2,3,4)`, l2 `SyscallN()`, l3 V2g), `recipe:` the decoder (r2: the digits of
+V2f and V2g). The values are those already in MWDB (data-trace of case 21768f84, 2026-12-16).
+`family:goflateloader` is given for every configuration, `decoder not read` included, by the user's decision of 2026-12-16
+(the lab's `registry/mwdb-tags.md` then kept the family tag for the report). Removing `"family"` from `LOADER_TAG_KINDS`
+turns it off. Whether a service applies `parent_tags` when there is no payload depends on that service.
 
 ## The builds
 In a formula, `b` is a byte, `i` its index and `k` the key. Everything is modulo 256.
@@ -57,7 +85,7 @@ built between V2a and V2c. The dates come from the files seen.
 - absent: a new decoder. `other.steps` lists what it does
 
 **V0 is a provisional name.** The result takes it from `NAME` in `builds/v0.py`. To change it, also change the text: comments, this
-file, `OUTPUT.md`, and the expected results in `tests/dataset.json`. V0 was written from 14 files, 12 x64 and two x86.
+file, `OUTPUT.md`, the expected results in `tests/dataset.json`, and the row of `VARIANT_TAGS` (its `version:` tag changes too). V0 was written from 14 files, 12 x64 and two x86.
 Revision 6 adds the form whose Go module path is `Factory-v3` (13 x64 files, 4 of them DLLs): same five passes in a function of
 its own, key loaded just before the call, no cut, words after the payload (`trailing_words`), no letter rule.
 
@@ -70,7 +98,8 @@ its own, key loaded just before the call, no cut, words after the payload (`trai
    in `DIGIT_READERS`: see `v2f.py` and `shared/digits.py`.
 2. `builds/detect.py`: the file in `DECODERS`, the five markers in `MARKERS`. A new kind of marker also goes to `MARKER_NAMES`
    and to `read_markers` in `shared/loader_code.py`.
-3. `goflateloader_maco_extractor.py`: check that the YARA rule matches the new files, and set `LAST_MODIFIED`.
+3. `goflateloader_maco_extractor.py`: check that the YARA rule matches the new files, give the build its row of `VARIANT_TAGS`
+   (and in `EXPECTED_LOADER_TAGS` of `tests/check_extractor.py`: the check fails without it), and set `LAST_MODIFIED`.
    MACO prints the docstring of the class next to this date: a second version on the same day has its revision number there.
 4. `tests/make_fixture.py`, or `tests/make_digit_fixture.py` for digits: a generated file with the new decoder. `tests/check_extractor.py`: its check, and its name in
    `check_known_variants`, `check_fallback_reads_known_builds` and `check_damaged_files`.
@@ -81,6 +110,7 @@ its own, key loaded just before the call, no cut, words after the payload (`trai
 
 | Revision | Date | Change |
 |---|---|---|
+| 8 | 2026-12-16 | MWDB tags of the loader in `parent_tags`, also without a payload: `family:goflateloader` for every configuration, and for a known build `version:`, `loading:`, `recipe:` from the table `VARIANT_TAGS`. The kinds given are listed in `LOADER_TAG_KINDS`. The config did not change |
 | 7 | 2026-12-16 | The payload is given: `--unpack <directory>` on the command line, a binary of the model in the MACO class, with `parent_tags` and `child_tags`. The config did not change |
 | 6 | 2026-12-16 | V0, Factory-v3 form: the key itself loaded last before the call (after data, length and capacity), taken only if the called function multiplies by both reciprocals of 53 and 97. New fields `key_loaded_before_call` and `payload.trailing_words` (words in UTF-8 after the payload); the letter rule is not applied there (`padding_matches_key` absent, `padding_rule` says why) |
 | 5 | 2026-12-15 | The length of the payload: `[rip + ...]` displacements are no longer taken for it, and when several numbers remain, the others are tried if the first gives no valid PE file or letters that do not fit the key. The size limit of a payload is now that of the input (was 32 MB): a 42.5 MB payload is known |

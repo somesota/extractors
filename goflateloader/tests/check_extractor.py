@@ -7,6 +7,7 @@ Exit codes: 0 all checks passed, 1 at least one failed.
 """
 
 import hashlib
+import io
 import json
 import sys
 import tempfile
@@ -25,6 +26,7 @@ from goflateloader.goflateloader_extractor import MAX_INPUT_BYTES  # noqa: E402
 from goflateloader.goflateloader_extractor import extract  # noqa: E402
 from goflateloader.goflateloader_extractor import extract_with_payload  # noqa: E402
 from goflateloader.goflateloader_extractor import write_payload  # noqa: E402
+from goflateloader import goflateloader_maco_extractor as maco_wrapper  # noqa: E402
 from goflateloader.shared.certificate import whole_bytes_hex  # noqa: E402
 from goflateloader.shared.digits import CONSTANTS  # noqa: E402
 from goflateloader.shared.junk_and_decoy import SKETCH_SIZE  # noqa: E402
@@ -405,6 +407,67 @@ def check_payload_is_given(fixtures: dict) -> None:
         assert not (Path(directory) / "none").exists()
 
 
+# The tags each build gives its loader, written out as they are in MWDB: the table of the wrapper must give these
+EXPECTED_LOADER_TAGS = {
+    "V0":  ["version:v0", "loading:l1", "recipe:r0"],
+    "V1":  ["version:v1", "loading:l1", "recipe:r1"],
+    "V2a": ["version:v2a", "loading:l2", "recipe:r1"],
+    "V2b": ["version:v2b", "loading:l2", "recipe:r1"],
+    "V2c": ["version:v2c", "loading:l2", "recipe:r3"],
+    "V2d": ["version:v2d", "loading:l2", "recipe:r4"],
+    "V2e": ["version:v2e", "loading:l2", "recipe:r5"],
+    "V2f": ["version:v2f", "loading:l2", "recipe:r2"],
+    "V2g": ["version:v2g", "loading:l3", "recipe:r2"],
+}  # fmt: skip
+
+
+def check_variant_tags_cover_every_build(_: dict) -> None:
+    """Every build that the extractor can name has its tags, and no row names a build that does not exist."""
+    builds = {build for reader in (*detect.DECODERS, *detect.DIGIT_READERS) for build in reader.BUILDS}
+    assert set(maco_wrapper.VARIANT_TAGS) == builds, set(maco_wrapper.VARIANT_TAGS) ^ builds
+    assert set(EXPECTED_LOADER_TAGS) == builds
+
+
+def check_loader_tags(_: dict) -> None:
+    """Each build gives the family, its version, loading and recipe tags, and `packer:` only with a payload."""
+    for version, expected in EXPECTED_LOADER_TAGS.items():
+        assert maco_wrapper.loader_tags(version, False) == ["family:goflateloader", *expected], version
+        assert maco_wrapper.loader_tags(version, True) == ["packer:goflateloader", "family:goflateloader", *expected]
+    for version in ("unknown", DECODER_NOT_READ, "V9"):  # the family only: no version tag is made up
+        assert maco_wrapper.loader_tags(version, True) == ["packer:goflateloader", "family:goflateloader"], version
+        assert maco_wrapper.loader_tags(version, False) == ["family:goflateloader"], version
+    tags = [tag for expected in EXPECTED_LOADER_TAGS.values() for tag in expected]
+    assert all(tag.isascii() and tag == tag.lower() and " " not in tag for tag in tags)  # MWDB lowercases tags
+
+
+def check_family_tag_is_one_switch(_: dict) -> None:
+    """Without "family" in LOADER_TAG_KINDS, the family tag goes and the other tags stay as they are."""
+    kinds = maco_wrapper.LOADER_TAG_KINDS
+    assert "family" in kinds  # on by the user's decision of 2026-12-16
+    maco_wrapper.LOADER_TAG_KINDS = tuple(kind for kind in kinds if kind != "family")
+    try:
+        assert maco_wrapper.loader_tags("V2e", True) == ["packer:goflateloader", *EXPECTED_LOADER_TAGS["V2e"]]
+        assert maco_wrapper.loader_tags(DECODER_NOT_READ, False) == []
+    finally:
+        maco_wrapper.LOADER_TAG_KINDS = kinds
+
+
+def check_maco_model_tags(fixtures: dict) -> None:
+    """The MACO model carries the tags: with a payload, for a decoder of no known build, and without a payload."""
+    extractor = maco_wrapper.GoFlateLoader()
+    model = extractor.run(io.BytesIO(fixtures["v2e"]), [])
+    expected = ["packer:goflateloader", "family:goflateloader", *EXPECTED_LOADER_TAGS["V2e"]]
+    assert model.other["parent_tags"] == expected, model.other["parent_tags"]
+    assert model.other["child_tags"] == ["unpacker:goflateloader"] and len(model.binaries) == 1
+    model = extractor.run(io.BytesIO(fixtures["new_passes"]), [])
+    assert model.version == "unknown"
+    assert model.other["parent_tags"] == ["packer:goflateloader", "family:goflateloader"]
+    model = extractor.run(io.BytesIO(fixtures["decoder_not_read"]), [])
+    assert model.version == DECODER_NOT_READ and not model.binaries
+    assert model.other["parent_tags"] == ["family:goflateloader"] and "child_tags" not in model.other
+    assert extractor.run(io.BytesIO(fixtures["plain_pe"]), []) is None
+
+
 def check_v2c_needs_a_valid_payload(fixtures: dict) -> None:
     """The copy and the loops together are not enough when the result is not a PE file."""
     broken = fixtures["v2c"].replace(bytes.fromhex("488d34b1"), bytes.fromhex("488d34f1"))  # 4 to 8
@@ -505,6 +568,10 @@ def main(paths: list) -> int:
         check_new_passes,
         check_decoder_not_read,
         check_payload_is_given,
+        check_variant_tags_cover_every_build,
+        check_loader_tags,
+        check_family_tag_is_one_switch,
+        check_maco_model_tags,
         check_v2c_needs_a_valid_payload,
         check_sketch_survives_one_change,
         check_negatives,
