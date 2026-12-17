@@ -1,0 +1,67 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes",
+  "builds": {
+    "e4d57f8b22ff4cee73fa6fc773dde66ab43cdce1fa44017d9fa44089d3479416": {
+      "note": "1,732,096 B x64 stealer DLL: dead drop, fallback C2 and secret as cryptify literals (lea rdx; mov r8d), loader export with the ROR13 loader",
+      "http": [
+        {
+          "uri": "https://t.me/spel2133_g",
+          "protocol": "https",
+          "hostname": "t.me",
+          "method": "GET",
+          "usage": "dead_drop_resolver"
+        },
+        {
+          "uri": "https://seall-vernous.com:443/",
+          "protocol": "https",
+          "hostname": "seall-vernous.com",
+          "port": 443,
+          "method": "POST",
+          "usage": "c2"
+        }
+      ],
+      "encryption": [
+        {
+          "algorithm": "xor",
+          "key": "xnasff3wcedj",
+          "usage": "config"
+        },
+        {
+          "algorithm": "AES-256-CBC",
+          "key": "10d9e9e6443e1f6bd65ea7ddddef0a5969ae4eae905cd69089c2b8f7a46d55ae",
+          "seed": "16007273303077608314407829750366",
+          "usage": "communication"
+        }
+      ],
+      "other": {
+        "url_roles": {
+          "https://t.me/spel2133_g": "dead drop, channel description names the C2",
+          "https://seall-vernous.com:443/": "fallback C2"
+        },
+        "c2_envelope_tag": "18 e8 2b e2 b2 32 fd ee 2a 04 09 d0",
+        "loader_export": "KdMXFBaWQ"
+      }
+    },
+    "2d751d8262710815a495fe28ed8eb221cd050228fd1e4ad0e9031c43015b0e7c": {
+      "note": "x64 injector EXE: stealer DLL XORed with a 256-byte key stored right after it; loader export name as a cryptify literal (lea rdx; push; pop r8)",
+      "http": [],
+      "encryption": [
+        {
+          "algorithm": "xor",
+          "key": "xnasff3wcedj",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "d3b2bce549b6c80ca0b806cb0f157039",
+          "usage": "binary"
+        }
+      ],
+      "other": {
+        "url_roles": {},
+        "payload_sha256": "e4d57f8b22ff4cee73fa6fc773dde66ab43cdce1fa44017d9fa44089d3479416",
+        "loader_export": "KdMXFBaWQ"
+      }
+    }
+  }
+}

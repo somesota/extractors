@@ -1,0 +1,16 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes",
+  "builds": {
+    "d3b3a4973f2513fc0513039eab279fc808fcb48ce4ce3a0bc5c3b734217cafaf": {
+      "note": "174,080 B PE32 build: plaintext Drive URL and table anchor, XOR key 0x2f, 33 decoded stack strings.",
+      "http": [
+        {"uri": "185.156.73.98", "hostname": "185.156.73.98", "protocol": "http", "usage": "other"},
+        {"uri": "45.91.200.135/api/7f3e8e5fcdd9a207da9c4b173ec65c92.php?access=43830acefcb839687bedc1f9bcba7495", "hostname": "45.91.200.135", "protocol": "http", "usage": "other"},
+        {"uri": "drive.usercontent.google.com/download?id=1YBVIDkZgygNfUU2rbJXXCYdrzay5rMdY&export=download&authuser=0&confirm=t", "hostname": "drive.usercontent.google.com", "protocol": "https", "usage": "dead_drop_resolver"}
+      ],
+      "encryption": [{"algorithm": "xor", "key": "0x2f", "usage": "config"}],
+      "decoded_strings_count": 33,
+      "table_anchor": "A1B2C3D4E5F6G7H8"
+    }
+  }
+}

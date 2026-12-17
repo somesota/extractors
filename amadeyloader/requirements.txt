@@ -1,0 +1,2 @@
+pefile==2024.8.26  # amadeyloader_extractor.py: non-executable sections of the PE
+maco==1.4.0  # amadeyloader_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

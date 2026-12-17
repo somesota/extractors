@@ -1,0 +1,29 @@
+{
+  "format": "expected unpack result per real build, keyed by SHA256 of the build; children as sha256: size in bytes; no sample bytes",
+  "builds": {
+    "20082d2052d2d406bb4193990d933dc9b78bf2ccc3f2618144ada1fb7e0a995e": {
+      "note": "x86 stub: decoder DLL resource, zip resource holding the x64 stub, blob 1 = loader DLL, blob 2 = native payload",
+      "status": "unpacked",
+      "children": {
+        "2f11f4c64635677b83d5452a1ab385c0bd24feca1b678d1c2ed26297325dc849": 70656,
+        "64acf136e30d15f4ff8fe0eee978d30c249d28ca7578cf60d138aa79cb4e7632": 934912,
+        "0d9a4f57039307a514041fb638262e5de0f81d10e16f8dedb3805c7242015550": 60928,
+        "dce69e096e6b7a54db14431f5208870070503e1961e3f9912c6bbc42fd43ac55": 421888
+      }
+    },
+    "64acf136e30d15f4ff8fe0eee978d30c249d28ca7578cf60d138aa79cb4e7632": {
+      "note": "x64 stub: decoder DLL resource, blob 1 = loader DLL, blob 2 = x64 payload",
+      "status": "unpacked",
+      "children": {
+        "2f11f4c64635677b83d5452a1ab385c0bd24feca1b678d1c2ed26297325dc849": 70656,
+        "ff272e9181e6c705ecac9c5911813efed440bdfcd674cc673596f7bd33e4628b": 60928,
+        "a0889124e151d08725f6ffe9b84b274cf157cc52ca305f9b66aa228ddb30ba7e": 225280
+      }
+    },
+    "2f11f4c64635677b83d5452a1ab385c0bd24feca1b678d1c2ed26297325dc849": {
+      "note": "the decoder DLL itself: no decoder call, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    }
+  }
+}

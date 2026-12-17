@@ -1,0 +1,3 @@
+pefile==2024.8.26  # nicesmtpbotnet_extractor.py: sections, VA to file offset, machine check
+capstone==5.0.9  # nicesmtpbotnet_extractor.py: operands of the code that loads the key, table, version and mutex
+maco==1.4.0  # nicesmtpbotnet_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

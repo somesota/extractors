@@ -1,0 +1,87 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the input file; no sample bytes",
+  "builds": {
+    "a1ee3d64aaae2a8fbe1c015622a7cf0e842a2ac417df341160163bbe0d1dd652": {
+      "note": "79 MB signed .NET 10 single-file bundle, manifest v6, 178 stored entries; config in the stored PruvaAgent.dll entry",
+      "config": {
+        "family": "PruvaFarmBotnet",
+        "category": [
+          "bot"
+        ],
+        "http": [
+          {
+            "uri": "https://panel.mkk9991999912.observer",
+            "protocol": "https",
+            "hostname": "panel.mkk9991999912.observer",
+            "usage": "c2",
+            "user_agent": "PruvaDotNet/0.1.6"
+          }
+        ],
+        "encryption": [
+          {
+            "algorithm": "Ed25519",
+            "public_key": "00c8d0f8a90cec8a8ed969063c4b5c8aec067a6f1a058f1f7da101400d654c09",
+            "mode": "Ed25519 signature check of install grants",
+            "usage": "other"
+          }
+        ],
+        "identifier": [
+          "63c5640a82204659"
+        ],
+        "version": "0.1.6",
+        "capability_enabled": [
+          "browser_tasks"
+        ],
+        "capability_disabled": [
+          "self_update"
+        ],
+        "other": {
+          "enrollment_token": "b30515433582add1b2c0c288ebacdfae42246cd80de7d17b91781f7e5e490a66",
+          "device_name": "",
+          "launcher_copy_suffix": "a1ee3d64aaae2a8f",
+          "bundle_id": "hC_DIGHR0GNe"
+        }
+      }
+    },
+    "c217dc1cd0662dc8d40738183dd777c11936dc8afd032a2ff5631bbfe8aa6424": {
+      "note": "PruvaAgent.dll carved from the bundle above (140,904 bytes): same config without the bundle-only fields",
+      "config": {
+        "family": "PruvaFarmBotnet",
+        "category": [
+          "bot"
+        ],
+        "http": [
+          {
+            "uri": "https://panel.mkk9991999912.observer",
+            "protocol": "https",
+            "hostname": "panel.mkk9991999912.observer",
+            "usage": "c2",
+            "user_agent": "PruvaDotNet/0.1.6"
+          }
+        ],
+        "encryption": [
+          {
+            "algorithm": "Ed25519",
+            "public_key": "00c8d0f8a90cec8a8ed969063c4b5c8aec067a6f1a058f1f7da101400d654c09",
+            "mode": "Ed25519 signature check of install grants",
+            "usage": "other"
+          }
+        ],
+        "identifier": [
+          "63c5640a82204659"
+        ],
+        "version": "0.1.6",
+        "capability_enabled": [
+          "browser_tasks"
+        ],
+        "capability_disabled": [
+          "self_update"
+        ],
+        "other": {
+          "enrollment_token": "b30515433582add1b2c0c288ebacdfae42246cd80de7d17b91781f7e5e490a66",
+          "device_name": ""
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+maco==1.4.0  # ipboundcrypter_maco_unpacker.py: Extractor class and ExtractorModel (guarded import); the core is stdlib only

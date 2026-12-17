@@ -1,0 +1,1 @@
+maco==1.4.0  # upx_maco_unpacker.py: Extractor class and ExtractorModel (guarded import); the core uses the standard library and the upx binary

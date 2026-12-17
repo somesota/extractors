@@ -1,0 +1,2 @@
+pefile==2024.8.26  # glyphcrypter_unpacker.py: crypter sections, resources and reads by RVA, child PE header check
+maco==1.4.0  # glyphcrypter_maco_unpacker.py: Extractor class, ExtractorModel and AnalysisAbortedException (guarded import)

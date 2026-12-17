@@ -1,0 +1,2 @@
+pefile==2024.8.26  # cryptone_unpacker.py: stub parsing and validation of the carved PE (guarded import)
+maco==1.4.0  # cryptone_maco_unpacker.py: Extractor class and ExtractorModel (guarded import)

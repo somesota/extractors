@@ -1,0 +1,2 @@
+pefile==2024.8.26  # wardenloader_unpacker.py: injector sections and reads by VA, payload header records, payload check
+maco==1.4.0  # wardenloader_maco_unpacker.py: Extractor class and ExtractorModel (guarded import)

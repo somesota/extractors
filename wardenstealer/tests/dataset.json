@@ -1,0 +1,101 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes",
+  "builds": {
+    "e06ddbcbf2f15776c9e0ba8a2b31e7411ec2903decba31b30a11a4e2813effb3": {
+      "note": "624,640 B PE32+ DLL: one C2 host, 236 distinct strings decoded with plain movabs keys",
+      "http": [
+        {
+          "uri": "ntp-sync-wan.com",
+          "hostname": "ntp-sync-wan.com",
+          "protocol": "https",
+          "port": 443,
+          "user_agent": "skuormuiass",
+          "usage": "c2"
+        }
+      ],
+      "encryption": [
+        {
+          "algorithm": "shuffled base64, rotate-multiply keystream, bit-stream decompression",
+          "seed": "0xfe9f23c8c27e080f",
+          "key": "0xa6064604b6e94532",
+          "usage": "config"
+        }
+      ],
+      "other": {
+        "url_roles": {
+          "ntp-sync-wan.com": "C2: the only host among the decoded strings, the WinHttpConnect target"
+        },
+        "string_alphabet": "7ugzfXp2GN0wJ_9oCBTK-VjxUWY3t4EyH5bAalI8rMeiZP6dvsLhk1SOQqmRcFDn",
+        "winhttp_timeouts_ms": {
+          "resolve": 15000,
+          "connect": 30000,
+          "send": 300000,
+          "receive": 300000
+        },
+        "hidden_desktop_name": "eryoukiuwn"
+      },
+      "decoded_strings_count": 236
+    },
+    "07b0b5b51989e76d79e3163100762b4eea7b389007e4ea8228f3be161dd73377": {
+      "note": "531,968 B PE32+ DLL, second codec generation: two-entry XOR host table, 282 distinct strings decoded",
+      "http": [
+        {
+          "uri": "https://wosback.cc:443/",
+          "hostname": "wosback.cc",
+          "protocol": "https",
+          "port": 443,
+          "path": "/",
+          "method": "POST",
+          "user_agent": "froespooly",
+          "usage": "c2"
+        },
+        {
+          "uri": "https://kaiangelsystems.rest:443/",
+          "hostname": "kaiangelsystems.rest",
+          "protocol": "https",
+          "port": 443,
+          "path": "/",
+          "method": "POST",
+          "user_agent": "froespooly",
+          "usage": "c2"
+        }
+      ],
+      "encryption": [
+        {
+          "algorithm": "rotated base64 (alphabet index minus a 6-bit key), LZ77 word stream",
+          "usage": "config"
+        },
+        {
+          "algorithm": "single-byte XOR, one key per host-table record",
+          "constants": [
+            "0x35",
+            "0x89"
+          ],
+          "usage": "config"
+        },
+        {
+          "algorithm": "single-byte XOR then LZNT1; envelope = u32 plaintext length, build UUID, optional-field length XOR key, optional field, compressed body",
+          "key": "0x33",
+          "usage": "communication"
+        }
+      ],
+      "other": {
+        "url_roles": {
+          "wosback.cc": "C2: entry 1 of the XOR-encoded host table the beacon loop walks",
+          "kaiangelsystems.rest": "C2: entry 2 of the XOR-encoded host table the beacon loop walks"
+        },
+        "string_alphabet": "3c65eElp7/2NztVC+SsRyMUZgHdvXir4IKjwQhJqA8O9kuom1aFT0LxbGPDnfBYW",
+        "winhttp_timeouts_ms": {
+          "resolve": 15000,
+          "connect": 30000,
+          "send": 300000,
+          "receive": 300000
+        }
+      },
+      "identifier": [
+        "01a0ac9e-90ab-7374-b3ce-ebdd71b5b03a"
+      ],
+      "decoded_strings_count": 282
+    }
+  }
+}

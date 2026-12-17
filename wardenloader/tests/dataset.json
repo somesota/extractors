@@ -1,0 +1,41 @@
+{
+  "format": "expected unpack result per real file, keyed by SHA256 of the file; children as sha256: size in bytes; no sample bytes",
+  "builds": {
+    "7a2073b399c030f3ddc6fb7978432ceb747fad66466389f176727a27c67fa6b1": {
+      "note": "keystream-codec injector EXE: header blob in a 3-chunk table (LZ), section blob in a 203-chunk table (Huffman), 6 of 8 sections shipped",
+      "status": "unpacked",
+      "children": {
+        "e06ddbcbf2f15776c9e0ba8a2b31e7411ec2903decba31b30a11a4e2813effb3": 624640
+      }
+    },
+    "e06ddbcbf2f15776c9e0ba8a2b31e7411ec2903decba31b30a11a4e2813effb3": {
+      "note": "the decoded payload DLL: same decoder code (the service rule fires), no chunk table, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    },
+    "9b5d20de3bc902c481465ec98d4ffd5c6656ea395a47858b31a320fb2675e754": {
+      "note": "rotated-alphabet injector EXE: 39 encoded cells, header cell 768 bytes, section blob cell 531200 bytes, 6 of 6 sections shipped",
+      "status": "unpacked",
+      "children": {
+        "07b0b5b51989e76d79e3163100762b4eea7b389007e4ea8228f3be161dd73377": 531968
+      }
+    },
+    "07b0b5b51989e76d79e3163100762b4eea7b389007e4ea8228f3be161dd73377": {
+      "note": "the decoded payload DLL of the rotated-alphabet build: no service rule fires, no encoded header cell, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    },
+    "c1aaadf47d36cd5f30a9502e5b8b4ed400bec2abfe2f57dc3927801c62aae002": {
+      "note": "splitmix-codec injector EXE: one 201-chunk table holds the header blob (chunks 0-1, LZ, 1024 bytes) then the section blob (chunks 2-200, LZ, 739328 bytes); body seed is an immediate XOR a TLS template qword; 6 of 8 sections shipped",
+      "status": "unpacked",
+      "children": {
+        "4495a842950192014801b15de7f14e5c8a2eafc09297733d5e6f614d3a19f735": 751616
+      }
+    },
+    "4495a842950192014801b15de7f14e5c8a2eafc09297733d5e6f614d3a19f735": {
+      "note": "the decoded payload DLL of the splitmix build: it holds one decoder site (the service rule wants two), no chunk table, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    }
+  }
+}

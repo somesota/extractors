@@ -1,0 +1,63 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the input file; no sample bytes",
+  "builds": {
+    "de05e0fbd6e84c9773e08b6cb121df2ed9eb876b19edfc0d34c12d5d16683147": {
+      "note": "28 MB x64 Go (garble) agent, version claim 3.1.0; defaults block of 13 Go string headers in .data",
+      "config": {
+        "family": "OverlordRat",
+        "category": [
+          "rat"
+        ],
+        "version": "3.1.0",
+        "http": [
+          {
+            "uri": "wss://66.78.40.121:5173",
+            "protocol": "wss",
+            "hostname": "66.78.40.121",
+            "usage": "c2",
+            "port": 5173
+          }
+        ],
+        "mutex": [
+          "C2rra8gcBt1DMMLc1i8XjVGR"
+        ],
+        "password": [
+          "uf1g9pAqMDT8Yp^R99Uc@tamh1NPiHStP^TbkxJwAQ5FtquvWSaJ8JcBW0nVgKmH"
+        ],
+        "identifier": [
+          "862a650b-ea3a-41cb-be88-50c6bf8eb5bc"
+        ],
+        "encryption": [
+          {
+            "algorithm": "TLS",
+            "mode": "SPKI SHA-256 pin of the C2 server key",
+            "constants": [
+              "9j2V6nu2CegKTrMGyw+SCRP+JbVX/HLF51JJgPeIk+g="
+            ],
+            "usage": "communication"
+          },
+          {
+            "algorithm": "RSA",
+            "mode": "SHA-256 of the secure-log RSA public key, DER",
+            "constants": [
+              "ca8c24183dcc0b95354b83226debdbadeecc8a4a8dab86794daea0f57f52cb75"
+            ],
+            "usage": "other"
+          }
+        ],
+        "capability_disabled": [
+          "persistence",
+          "critical_process",
+          "solana_memo_resolver"
+        ],
+        "capability_enabled": [
+          "public_ip_lookup"
+        ],
+        "other": {
+          "startup_delay_seconds": 0,
+          "build_time": "2026-08-23T04:44:10Z"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+capstone==5.0.9  # muzzleloader_extractor.py: x64 disassembly of the decryptor call sites
+pefile==2024.8.26  # muzzleloader_extractor.py: sections, .pdata functions, reads by VA
+pycryptodomex==3.24.2  # muzzleloader_extractor.py and tests/make_fixture.py: AES-CTR (Cryptodome)
+maco==1.4.0  # muzzleloader_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

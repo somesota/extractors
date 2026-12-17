@@ -1,0 +1,22 @@
+{
+  "format": "expected unpack result per real file, keyed by SHA256 of the file; children as sha256: size in bytes; no sample bytes",
+  "builds": {
+    "5541bf99ebfee0f4c9ab33624b49e125348bf02280b9efbb8824919f53c8630c": {
+      "note": "x64 stub: one PE32+ AMD64 payload decrypted from .data",
+      "status": "unpacked",
+      "children": {
+        "9b316a492b05f8ca06be4dd4158b33305f91b43a4879e61a25cd85f065e47455": 1157120
+      }
+    },
+    "9b316a492b05f8ca06be4dd4158b33305f91b43a4879e61a25cd85f065e47455": {
+      "note": "the decrypted payload itself (x64 PE, another family): no call site, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    },
+    "64acf136e30d15f4ff8fe0eee978d30c249d28ca7578cf60d138aa79cb4e7632": {
+      "note": "an x64 .NET stub of another family: no call site, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    }
+  }
+}

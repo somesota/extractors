@@ -1,0 +1,388 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the input file; no sample bytes",
+  "builds": {
+    "eac53473269d07de8d2cccc3f742655c99327f7054ae9c5914b95969daba32ae": {
+      "note": "6,967,296 B Go 1.24.9 386 GUI build, version claim 6; 50-entry C2 table of Go string headers in .rdata, key []byte in .data",
+      "config": {
+        "family": "NiceSmtpBotnet",
+        "category": [
+          "bot"
+        ],
+        "version": "6",
+        "mutex": [
+          "nice_application_6"
+        ],
+        "encryption": [
+          {
+            "algorithm": "RC4",
+            "key": "SUPER_TEST_KEY",
+            "usage": "communication"
+          }
+        ],
+        "http": [
+          {
+            "uri": "https://lean.brilliancespontaneous.shop/",
+            "protocol": "https",
+            "hostname": "lean.brilliancespontaneous.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://sit.narrowapathy.live/",
+            "protocol": "https",
+            "hostname": "sit.narrowapathy.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://work.seniorweight.icu/",
+            "protocol": "https",
+            "hostname": "work.seniorweight.icu",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://eat.originalbelief.sbs/",
+            "protocol": "https",
+            "hostname": "eat.originalbelief.sbs",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://map.mosquepursuit.info/",
+            "protocol": "https",
+            "hostname": "map.mosquepursuit.info",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://stab.quotationreferral.xyz/",
+            "protocol": "https",
+            "hostname": "stab.quotationreferral.xyz",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://belt.detectorweakness.vip/",
+            "protocol": "https",
+            "hostname": "belt.detectorweakness.vip",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://left.reviveblonde.top/",
+            "protocol": "https",
+            "hostname": "left.reviveblonde.top",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://my.attackmedicine.shop/",
+            "protocol": "https",
+            "hostname": "my.attackmedicine.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://zero.readerexcess.live/",
+            "protocol": "https",
+            "hostname": "zero.readerexcess.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://horn.declarationintroduce.icu/",
+            "protocol": "https",
+            "hostname": "horn.declarationintroduce.icu",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://draw.mushroomreturn.sbs/",
+            "protocol": "https",
+            "hostname": "draw.mushroomreturn.sbs",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://gold.glacierallocation.info/",
+            "protocol": "https",
+            "hostname": "gold.glacierallocation.info",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://car.audiencebattle.xyz/",
+            "protocol": "https",
+            "hostname": "car.audiencebattle.xyz",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://log.charterprovision.vip/",
+            "protocol": "https",
+            "hostname": "log.charterprovision.vip",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://rich.wildernessmonstrous.top/",
+            "protocol": "https",
+            "hostname": "rich.wildernessmonstrous.top",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://coup.varietydistort.shop/",
+            "protocol": "https",
+            "hostname": "coup.varietydistort.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://care.executiveefflux.live/",
+            "protocol": "https",
+            "hostname": "care.executiveefflux.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://mark.surfaceconvenience.icu/",
+            "protocol": "https",
+            "hostname": "mark.surfaceconvenience.icu",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://list.consultationdialogue.sbs/",
+            "protocol": "https",
+            "hostname": "list.consultationdialogue.sbs",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://dark.mutationtender.info/",
+            "protocol": "https",
+            "hostname": "dark.mutationtender.info",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://prey.haircutagreement.xyz/",
+            "protocol": "https",
+            "hostname": "prey.haircutagreement.xyz",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://be.squarerefund.vip/",
+            "protocol": "https",
+            "hostname": "be.squarerefund.vip",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://drum.fabricatesculpture.top/",
+            "protocol": "https",
+            "hostname": "drum.fabricatesculpture.top",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://lane.persistgraphic.shop/",
+            "protocol": "https",
+            "hostname": "lane.persistgraphic.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://bald.banishchimney.live/",
+            "protocol": "https",
+            "hostname": "bald.banishchimney.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://lily.fragrantabortion.icu/",
+            "protocol": "https",
+            "hostname": "lily.fragrantabortion.icu",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://true.distanceadmire.sbs/",
+            "protocol": "https",
+            "hostname": "true.distanceadmire.sbs",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://dawn.indulgemanufacture.info/",
+            "protocol": "https",
+            "hostname": "dawn.indulgemanufacture.info",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://lamp.defendpoison.xyz/",
+            "protocol": "https",
+            "hostname": "lamp.defendpoison.xyz",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://if.contributionscholar.vip/",
+            "protocol": "https",
+            "hostname": "if.contributionscholar.vip",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://myth.peanutinstall.top/",
+            "protocol": "https",
+            "hostname": "myth.peanutinstall.top",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://shop.neighborhoodsatellite.shop/",
+            "protocol": "https",
+            "hostname": "shop.neighborhoodsatellite.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://ego.vigorouscrisis.live/",
+            "protocol": "https",
+            "hostname": "ego.vigorouscrisis.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://deck.directorcentury.icu/",
+            "protocol": "https",
+            "hostname": "deck.directorcentury.icu",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://sigh.exposuresleeve.sbs/",
+            "protocol": "https",
+            "hostname": "sigh.exposuresleeve.sbs",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://ear.chimpanzeemeadow.info/",
+            "protocol": "https",
+            "hostname": "ear.chimpanzeemeadow.info",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://able.reliancemagnitude.xyz/",
+            "protocol": "https",
+            "hostname": "able.reliancemagnitude.xyz",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://is.botherdeteriorate.vip/",
+            "protocol": "https",
+            "hostname": "is.botherdeteriorate.vip",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://cash.reversesupply.top/",
+            "protocol": "https",
+            "hostname": "cash.reversesupply.top",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://pie.jockeychurch.shop/",
+            "protocol": "https",
+            "hostname": "pie.jockeychurch.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://tax.grudgelocation.live/",
+            "protocol": "https",
+            "hostname": "tax.grudgelocation.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://mail.stressminority.icu/",
+            "protocol": "https",
+            "hostname": "mail.stressminority.icu",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://low.chapterapplaud.sbs/",
+            "protocol": "https",
+            "hostname": "low.chapterapplaud.sbs",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://coal.finishreliance.info/",
+            "protocol": "https",
+            "hostname": "coal.finishreliance.info",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://bury.tropicalviolation.xyz/",
+            "protocol": "https",
+            "hostname": "bury.tropicalviolation.xyz",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://road.coffinequation.vip/",
+            "protocol": "https",
+            "hostname": "road.coffinequation.vip",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://stun.favourtwilight.top/",
+            "protocol": "https",
+            "hostname": "stun.favourtwilight.top",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://unit.prayershorts.shop/",
+            "protocol": "https",
+            "hostname": "unit.prayershorts.shop",
+            "usage": "c2"
+          },
+          {
+            "uri": "https://jaw.conventionaltheorist.live/",
+            "protocol": "https",
+            "hostname": "jaw.conventionaltheorist.live",
+            "usage": "c2"
+          },
+          {
+            "uri": "http://api.adminsite.com/",
+            "protocol": "http",
+            "hostname": "api.adminsite.com",
+            "usage": "other"
+          }
+        ],
+        "other": {
+          "url_roles": {
+            "https://lean.brilliancespontaneous.shop/": "live C2, entry 1 of 50",
+            "https://sit.narrowapathy.live/": "live C2, entry 2 of 50",
+            "https://work.seniorweight.icu/": "live C2, entry 3 of 50",
+            "https://eat.originalbelief.sbs/": "live C2, entry 4 of 50",
+            "https://map.mosquepursuit.info/": "live C2, entry 5 of 50",
+            "https://stab.quotationreferral.xyz/": "live C2, entry 6 of 50",
+            "https://belt.detectorweakness.vip/": "live C2, entry 7 of 50",
+            "https://left.reviveblonde.top/": "live C2, entry 8 of 50",
+            "https://my.attackmedicine.shop/": "live C2, entry 9 of 50",
+            "https://zero.readerexcess.live/": "live C2, entry 10 of 50",
+            "https://horn.declarationintroduce.icu/": "live C2, entry 11 of 50",
+            "https://draw.mushroomreturn.sbs/": "live C2, entry 12 of 50",
+            "https://gold.glacierallocation.info/": "live C2, entry 13 of 50",
+            "https://car.audiencebattle.xyz/": "live C2, entry 14 of 50",
+            "https://log.charterprovision.vip/": "live C2, entry 15 of 50",
+            "https://rich.wildernessmonstrous.top/": "live C2, entry 16 of 50",
+            "https://coup.varietydistort.shop/": "live C2, entry 17 of 50",
+            "https://care.executiveefflux.live/": "live C2, entry 18 of 50",
+            "https://mark.surfaceconvenience.icu/": "live C2, entry 19 of 50",
+            "https://list.consultationdialogue.sbs/": "live C2, entry 20 of 50",
+            "https://dark.mutationtender.info/": "live C2, entry 21 of 50",
+            "https://prey.haircutagreement.xyz/": "live C2, entry 22 of 50",
+            "https://be.squarerefund.vip/": "live C2, entry 23 of 50",
+            "https://drum.fabricatesculpture.top/": "live C2, entry 24 of 50",
+            "https://lane.persistgraphic.shop/": "live C2, entry 25 of 50",
+            "https://bald.banishchimney.live/": "live C2, entry 26 of 50",
+            "https://lily.fragrantabortion.icu/": "live C2, entry 27 of 50",
+            "https://true.distanceadmire.sbs/": "live C2, entry 28 of 50",
+            "https://dawn.indulgemanufacture.info/": "live C2, entry 29 of 50",
+            "https://lamp.defendpoison.xyz/": "live C2, entry 30 of 50",
+            "https://if.contributionscholar.vip/": "live C2, entry 31 of 50",
+            "https://myth.peanutinstall.top/": "live C2, entry 32 of 50",
+            "https://shop.neighborhoodsatellite.shop/": "live C2, entry 33 of 50",
+            "https://ego.vigorouscrisis.live/": "live C2, entry 34 of 50",
+            "https://deck.directorcentury.icu/": "live C2, entry 35 of 50",
+            "https://sigh.exposuresleeve.sbs/": "live C2, entry 36 of 50",
+            "https://ear.chimpanzeemeadow.info/": "live C2, entry 37 of 50",
+            "https://able.reliancemagnitude.xyz/": "live C2, entry 38 of 50",
+            "https://is.botherdeteriorate.vip/": "live C2, entry 39 of 50",
+            "https://cash.reversesupply.top/": "live C2, entry 40 of 50",
+            "https://pie.jockeychurch.shop/": "live C2, entry 41 of 50",
+            "https://tax.grudgelocation.live/": "live C2, entry 42 of 50",
+            "https://mail.stressminority.icu/": "live C2, entry 43 of 50",
+            "https://low.chapterapplaud.sbs/": "live C2, entry 44 of 50",
+            "https://coal.finishreliance.info/": "live C2, entry 45 of 50",
+            "https://bury.tropicalviolation.xyz/": "live C2, entry 46 of 50",
+            "https://road.coffinequation.vip/": "live C2, entry 47 of 50",
+            "https://stun.favourtwilight.top/": "live C2, entry 48 of 50",
+            "https://unit.prayershorts.shop/": "live C2, entry 49 of 50",
+            "https://jaw.conventionaltheorist.live/": "live C2, entry 50 of 50",
+            "http://api.adminsite.com/": "dormant debug C2, never reached, generic shared host, do not block"
+          }
+        }
+      }
+    }
+  }
+}

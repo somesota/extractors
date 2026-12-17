@@ -1,0 +1,4 @@
+dnfile==0.18.0  # fishcrypter_extractor.py: #US heap and managed resources of the .NET stub
+pefile==2024.8.26  # fishcrypter_extractor.py: PEFormatError of a non-PE input (dnfile is built on pefile)
+cryptography==50.0.2  # fishcrypter_unpacker.py: X25519 exchange of the decoder's key derivation
+maco==1.4.0  # fishcrypter_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

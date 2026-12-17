@@ -1,0 +1,2 @@
+pefile==2024.8.26  # src/innosetup_detect.py: PE overlay and resources of the installer (guarded import)
+maco==1.4.0  # innosetup_maco_unpacker.py: Extractor class and ExtractorModel (guarded import)

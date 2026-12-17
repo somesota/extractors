@@ -1,0 +1,17 @@
+{
+  "format": "expected unpack result per real file, keyed by SHA256 of the file; children as sha256: size in bytes; no sample bytes",
+  "builds": {
+    "de9afebebe189478ff118e9391fe15582ea1cd5e2deee97b3eb85f4bffabac95": {
+      "note": "x64 crypter EXE, scrapbook decoy build: 15 resources and 2 read-only blobs, two symbol-text records, one LZ pass, MZ buffer of 0xA0C00 bytes",
+      "status": "unpacked",
+      "children": {
+        "33a52c9e27031402596eb6fa9e62bcfcfb81a77696cca2fa23f1602bfdc5ba93": 658432
+      }
+    },
+    "33a52c9e27031402596eb6fa9e62bcfcfb81a77696cca2fa23f1602bfdc5ba93": {
+      "note": "the decoded payload EXE: no seeded fmix32 decoder code, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    }
+  }
+}

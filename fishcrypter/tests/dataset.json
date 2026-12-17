@@ -1,0 +1,143 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; passwords as sha256:<hex>; no sample bytes",
+  "builds": {
+    "20082d2052d2d406bb4193990d933dc9b78bf2ccc3f2618144ada1fb7e0a995e": {
+      "note": "x86 root stub, 1,877,504 B; password #US 0x70024b88, blob ldstr at file 0x1ce0 and 0x444f; zip resource = archive of the x64 build",
+      "config": {
+        "family": "FishCrypter",
+        "password": [
+          "sha256:d575f909aa01725b767d0e950a3ef728b737bb157d3dbd6b571370c60819a3ee"
+        ],
+        "encryption": [
+          {
+            "algorithm": "Threefish-256",
+            "mode": "CBC",
+            "password": "sha256:d575f909aa01725b767d0e950a3ef728b737bb157d3dbd6b571370c60819a3ee",
+            "usage": "binary"
+          }
+        ],
+        "paths": [
+          {
+            "path": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\MSBuild.exe",
+            "usage": "other"
+          },
+          {
+            "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\Caches\\stub_exe.dat",
+            "usage": "other"
+          },
+          {
+            "path": "%TEMP%\\BrightInfo\\cache\\stub_exe.dat",
+            "usage": "other"
+          }
+        ],
+        "other": {
+          "payload_decoder": "decoder resource LfdReader.dll, IBar2Double.ADXPlot.Benchmark(blob, password): basE91, salt 16 B | IV 32 B | ciphertext, PBKDF2-HMAC-SHA1 x100000, SHA-256, X25519 self-exchange, SHA-256 key, Threefish-256 CBC, PKCS7 (the decoder DLL's chain, not the stub's)",
+          "payload_blobs": [
+            {
+              "us_token": "0x70000159",
+              "length_chars": 75029,
+              "blob_ldstr_file_offset": "0x1ce0"
+            },
+            {
+              "us_token": "0x70024da9",
+              "length_chars": 518915,
+              "blob_ldstr_file_offset": "0x444f"
+            }
+          ],
+          "path_roles": {
+            "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\MSBuild.exe": "injection target: argument 2 of R4.Hollow.Run(payload, path), blob 2 plaintext is argument 1; process hollowing inferred from the call, not traced",
+            "%LOCALAPPDATA%\\Microsoft\\Windows\\Caches\\stub_exe.dat": "marker file: the stub writes its own path into it",
+            "%TEMP%\\BrightInfo\\cache\\stub_exe.dat": "marker file: the stub writes its own path into it"
+          },
+          "toolkit_names": [
+            "LfdReader.dll",
+            "IBar2Double.ADXPlot",
+            "R4.Hollow",
+            "Run",
+            "DynamicCallerV"
+          ],
+          "embedded_files": [
+            {
+              "resource": "LfdReader.dll",
+              "kind": "pe",
+              "size": 70656,
+              "sha256": "2f11f4c64635677b83d5452a1ab385c0bd24feca1b678d1c2ed26297325dc849"
+            },
+            {
+              "resource": "LX_S0C00pWGHy5bmOt.zip",
+              "kind": "zip",
+              "size": 453375,
+              "sha256": "b61b1995795adc46ebafbfaa81b2549ca633d082353e5f247cc4afabfc08786a"
+            }
+          ]
+        }
+      }
+    },
+    "64acf136e30d15f4ff8fe0eee978d30c249d28ca7578cf60d138aa79cb4e7632": {
+      "note": "x64 stub, 934,912 B; blobs #US 0x70000045 / 0x70024c85, ldstr at file 0x1688 / 0x3df7",
+      "config": {
+        "family": "FishCrypter",
+        "password": [
+          "sha256:7c0d9f249e052ac5460cd153479d5c8b70d25ef5e0714986fefb26976563fc07"
+        ],
+        "encryption": [
+          {
+            "algorithm": "Threefish-256",
+            "mode": "CBC",
+            "password": "sha256:7c0d9f249e052ac5460cd153479d5c8b70d25ef5e0714986fefb26976563fc07",
+            "usage": "binary"
+          }
+        ],
+        "paths": [
+          {
+            "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\MSBuild.exe",
+            "usage": "other"
+          },
+          {
+            "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\Caches\\stub_exe.dat",
+            "usage": "other"
+          },
+          {
+            "path": "%TEMP%\\BrightInfo\\cache\\stub_exe.dat",
+            "usage": "other"
+          }
+        ],
+        "other": {
+          "payload_decoder": "decoder resource LfdReader.dll, IBar2Double.ADXPlot.Benchmark(blob, password): basE91, salt 16 B | IV 32 B | ciphertext, PBKDF2-HMAC-SHA1 x100000, SHA-256, X25519 self-exchange, SHA-256 key, Threefish-256 CBC, PKCS7 (the decoder DLL's chain, not the stub's)",
+          "payload_blobs": [
+            {
+              "us_token": "0x70000045",
+              "length_chars": 75021,
+              "blob_ldstr_file_offset": "0x1688"
+            },
+            {
+              "us_token": "0x70024c85",
+              "length_chars": 277141,
+              "blob_ldstr_file_offset": "0x3df7"
+            }
+          ],
+          "path_roles": {
+            "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\MSBuild.exe": "injection target: argument 2 of R4.Hollow.Run(payload, path), blob 2 plaintext is argument 1; process hollowing inferred from the call, not traced",
+            "%LOCALAPPDATA%\\Microsoft\\Windows\\Caches\\stub_exe.dat": "marker file: the stub writes its own path into it",
+            "%TEMP%\\BrightInfo\\cache\\stub_exe.dat": "marker file: the stub writes its own path into it"
+          },
+          "toolkit_names": [
+            "LfdReader.dll",
+            "IBar2Double.ADXPlot",
+            "R4.Hollow",
+            "Run",
+            "DynamicCallerV"
+          ],
+          "embedded_files": [
+            {
+              "resource": "LfdReader.dll",
+              "kind": "pe",
+              "size": 70656,
+              "sha256": "2f11f4c64635677b83d5452a1ab385c0bd24feca1b678d1c2ed26297325dc849"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes",
+  "builds": {
+    "f68b10e6f53c620cec7cde3d7f31d9be1d0c35d1bf9ccf304908540460642ad7": {
+      "note": "309,826 B build (with overlay); table key at file 0x2ece0, tag at 0x3032c; RPC loop written as MBA c=0xf1d0, equal to i*0xf1d0 over the 36 words",
+      "http": [
+        {
+          "uri": "http://shhsift.click:7647/permissions",
+          "protocol": "http",
+          "hostname": "shhsift.click",
+          "usage": "c2",
+          "port": 7647,
+          "path": "/permissions"
+        },
+        {
+          "uri": "http://vexdico.shop:8539/collections",
+          "protocol": "http",
+          "hostname": "vexdico.shop",
+          "usage": "c2",
+          "port": 8539,
+          "path": "/collections"
+        },
+        {
+          "uri": "http://zakuiru.shop:9048/documents",
+          "protocol": "http",
+          "hostname": "zakuiru.shop",
+          "usage": "c2",
+          "port": 9048,
+          "path": "/documents"
+        },
+        {
+          "uri": "https://ethereum-rpc.publicnode.com",
+          "protocol": "https",
+          "hostname": "ethereum-rpc.publicnode.com",
+          "usage": "dead_drop_resolver"
+        }
+      ],
+      "url_roles": {
+        "http://shhsift.click:7647/permissions": "live C2, slot0 of 3, slots tried in order",
+        "http://vexdico.shop:8539/collections": "live C2, slot1 of 3, slots tried in order",
+        "http://zakuiru.shop:9048/documents": "live C2, slot2 of 3, slots tried in order",
+        "https://ethereum-rpc.publicnode.com": "dead drop resolver, legitimate public Ethereum RPC"
+      },
+      "encryption": [
+        {
+          "algorithm": "ChaCha20",
+          "key": "bbd0ce4fc2da229378b2a428c695b2fcffb1441b91c0585708ea29aa5030a46e",
+          "nonce": "a5616329a6f97e24",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x5d",
+          "mode": "element[i] ^= i * key, 8-bit elements, i from 1 (string XOR key, eth_call body)",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0xf1d0",
+          "mode": "element[i] ^= i * key, 16-bit elements, i from 1 (string XOR key, RPC URL)",
+          "usage": "config"
+        }
+      ],
+      "campaign_id": [
+        "91b8bca4002c9ac9274dd008d8155424"
+      ],
+      "mutex": [
+        "\\BaseNamedObjects\\91b8bca4002c9ac9274dd008d8155424"
+      ],
+      "etherhiding": {
+        "contract": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+        "selector": "0xc2fb26a6"
+      }
+    },
+    "a0889124e151d08725f6ffe9b84b274cf157cc52ca305f9b66aa228ddb30ba7e": {
+      "note": "225,280 B build; table key at file 0x2e8e0; eth_call key 0x34, RPC URL at file 0x2ebe4 key 0x6331",
+      "http": [
+        {
+          "uri": "http://kupzovo.shop:7567/customers",
+          "protocol": "http",
+          "hostname": "kupzovo.shop",
+          "usage": "c2",
+          "port": 7567,
+          "path": "/customers"
+        },
+        {
+          "uri": "http://vexdico.shop:8539/accounts",
+          "protocol": "http",
+          "hostname": "vexdico.shop",
+          "usage": "c2",
+          "port": 8539,
+          "path": "/accounts"
+        },
+        {
+          "uri": "http://zakuiru.shop:9048/products",
+          "protocol": "http",
+          "hostname": "zakuiru.shop",
+          "usage": "c2",
+          "port": 9048,
+          "path": "/products"
+        },
+        {
+          "uri": "https://ethereum-rpc.publicnode.com",
+          "protocol": "https",
+          "hostname": "ethereum-rpc.publicnode.com",
+          "usage": "dead_drop_resolver"
+        }
+      ],
+      "url_roles": {
+        "http://kupzovo.shop:7567/customers": "live C2, slot0 of 3, slots tried in order",
+        "http://vexdico.shop:8539/accounts": "live C2, slot1 of 3, slots tried in order",
+        "http://zakuiru.shop:9048/products": "live C2, slot2 of 3, slots tried in order",
+        "https://ethereum-rpc.publicnode.com": "dead drop resolver, legitimate public Ethereum RPC"
+      },
+      "encryption": [
+        {
+          "algorithm": "ChaCha20",
+          "key": "a0b52b7ae957f9d6b6fa0c0daf9a6c34df38a2ffe02af6341eb6783774431f4b",
+          "nonce": "3ed7754667256fa1",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x34",
+          "mode": "element[i] ^= i * key, 8-bit elements, i from 1 (string XOR key, eth_call body)",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x6331",
+          "mode": "element[i] ^= i * key, 16-bit elements, i from 1 (string XOR key, RPC URL)",
+          "usage": "config"
+        }
+      ],
+      "campaign_id": [
+        "8ea4a1b80153e67a4f872353650dd98f"
+      ],
+      "mutex": [
+        "\\BaseNamedObjects\\8ea4a1b80153e67a4f872353650dd98f"
+      ],
+      "etherhiding": {
+        "contract": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+        "selector": "0xc2fb26a6"
+      }
+    },
+    "650c2b3efe7e25ff0abf1f02512d59103547bbfb165d4bb5394c68cdd2fb0450": {
+      "note": "285,184 B build; eth_call key ((i*9)&0x3f)<<2 = i*0x24, RPC URL at file 0x30df4 key 0x3bb3",
+      "http": [
+        {
+          "uri": "http://teculse.click:9210/reviews",
+          "protocol": "http",
+          "hostname": "teculse.click",
+          "usage": "c2",
+          "port": 9210,
+          "path": "/reviews"
+        },
+        {
+          "uri": "http://kipthen.shop:9932/attachments",
+          "protocol": "http",
+          "hostname": "kipthen.shop",
+          "usage": "c2",
+          "port": 9932,
+          "path": "/attachments"
+        },
+        {
+          "uri": "http://fuarnpp.shop:5627/folders",
+          "protocol": "http",
+          "hostname": "fuarnpp.shop",
+          "usage": "c2",
+          "port": 5627,
+          "path": "/folders"
+        },
+        {
+          "uri": "https://ethereum-rpc.publicnode.com",
+          "protocol": "https",
+          "hostname": "ethereum-rpc.publicnode.com",
+          "usage": "dead_drop_resolver"
+        }
+      ],
+      "url_roles": {
+        "http://teculse.click:9210/reviews": "live C2, slot0 of 3, slots tried in order",
+        "http://kipthen.shop:9932/attachments": "live C2, slot1 of 3, slots tried in order",
+        "http://fuarnpp.shop:5627/folders": "live C2, slot2 of 3, slots tried in order",
+        "https://ethereum-rpc.publicnode.com": "dead drop resolver, legitimate public Ethereum RPC"
+      },
+      "encryption": [
+        {
+          "algorithm": "ChaCha20",
+          "key": "fc3a20f24bfc8760727d282ade95a50ac8164bc9d474cd1bf6bc64327c4dc933",
+          "nonce": "6f2cb978a8123a20",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x24",
+          "mode": "element[i] ^= i * key, 8-bit elements, i from 1 (string XOR key, eth_call body)",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x3bb3",
+          "mode": "element[i] ^= i * key, 16-bit elements, i from 1 (string XOR key, RPC URL)",
+          "usage": "config"
+        }
+      ],
+      "campaign_id": [
+        "5a4378fb90db39f09c7b18d1f314e645"
+      ],
+      "mutex": [
+        "\\BaseNamedObjects\\5a4378fb90db39f09c7b18d1f314e645"
+      ],
+      "etherhiding": {
+        "contract": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+        "selector": "0xc2fb26a6"
+      }
+    },
+    "0e19b2f0197f03dbd4943e8ef4c078e95134cf1aac6d9f09f251fe94c86bf6e2": {
+      "note": "319,559 B build (with overlay); ChaCha20 key at file 0x30af0, nonce at 0x30b10, 192-byte blob at 0x30b20; eth_call key i*0x24 at file 0x30d60, RPC URL at file 0x30df4 key 0x3bb3",
+      "http": [
+        {
+          "uri": "http://kipthen.shop:9932/users",
+          "protocol": "http",
+          "hostname": "kipthen.shop",
+          "usage": "c2",
+          "port": 9932,
+          "path": "/users"
+        },
+        {
+          "uri": "http://fuarnpp.shop:5627/articles",
+          "protocol": "http",
+          "hostname": "fuarnpp.shop",
+          "usage": "c2",
+          "port": 5627,
+          "path": "/articles"
+        },
+        {
+          "uri": "http://tfoyses.shop:3452/files",
+          "protocol": "http",
+          "hostname": "tfoyses.shop",
+          "usage": "c2",
+          "port": 3452,
+          "path": "/files"
+        },
+        {
+          "uri": "https://ethereum-rpc.publicnode.com",
+          "protocol": "https",
+          "hostname": "ethereum-rpc.publicnode.com",
+          "usage": "dead_drop_resolver"
+        }
+      ],
+      "url_roles": {
+        "http://kipthen.shop:9932/users": "live C2, slot0 of 3, slots tried in order",
+        "http://fuarnpp.shop:5627/articles": "live C2, slot1 of 3, slots tried in order",
+        "http://tfoyses.shop:3452/files": "live C2, slot2 of 3, slots tried in order",
+        "https://ethereum-rpc.publicnode.com": "dead drop resolver, legitimate public Ethereum RPC"
+      },
+      "encryption": [
+        {
+          "algorithm": "ChaCha20",
+          "key": "48a59e91270a7ad46b83dfde28656c24467b00dccea80c9d7764d5e22a402cfd",
+          "nonce": "b13475fe63b73fd5",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x24",
+          "mode": "element[i] ^= i * key, 8-bit elements, i from 1 (string XOR key, eth_call body)",
+          "usage": "config"
+        },
+        {
+          "algorithm": "xor",
+          "key": "0x3bb3",
+          "mode": "element[i] ^= i * key, 16-bit elements, i from 1 (string XOR key, RPC URL)",
+          "usage": "config"
+        }
+      ],
+      "campaign_id": [
+        "1784f7114caba5db2d77950560845248"
+      ],
+      "mutex": [
+        "\\BaseNamedObjects\\1784f7114caba5db2d77950560845248"
+      ],
+      "etherhiding": {
+        "contract": "0x999941b74F6bbc921D5174A5b29911562cd2D7CF",
+        "selector": "0xc2fb26a6"
+      }
+    }
+  }
+}

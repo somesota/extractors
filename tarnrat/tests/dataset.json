@@ -1,0 +1,76 @@
+{
+  "format": "expected config per published member, keyed by SHA256 of the input file; no sample bytes",
+  "builds": {
+    "69918d9d119a38d388e7c8fc6fb5d259cb67dc0c3731b59827632c3864a7d760": {
+      "note": "x64 MinGW HVNC agent (1.9 MB): string records, port anchor, signed file, PGD1 stub, embedded helper DLL",
+      "config": {
+        "family": "TarnRat",
+        "category": [
+          "rat"
+        ],
+        "http": [
+          {
+            "uri": "wss://runflashpanel.xyz/agent",
+            "protocol": "wss",
+            "hostname": "runflashpanel.xyz",
+            "port": 443,
+            "path": "/agent",
+            "usage": "c2"
+          }
+        ],
+        "password": [
+          "pt7xz6cc35rbsgyw"
+        ],
+        "identifier": [
+          "MsRun-3829"
+        ],
+        "encryption": [
+          {
+            "algorithm": "TLS",
+            "constants": [
+              "326c63174e0c06b561932b01607e816425986021b269cf38ed2bef652b4ecfe0"
+            ],
+            "usage": "communication",
+            "mode": "pinned SHA-256 of the C2 SubjectPublicKeyInfo"
+          },
+          {
+            "algorithm": "Ed25519",
+            "public_key": "7c242100d67237d29de751306044166f83a0ad1edeb92405943edbab3484d7c0",
+            "mode": "Ed25519 key verifying `--load` containers and updates",
+            "usage": "binary"
+          },
+          {
+            "algorithm": "RC4",
+            "key": "b2167e65879fce6cf79694d2f21e2f43",
+            "mode": "stub RC4 key, per build",
+            "usage": "binary"
+          }
+        ],
+        "other": {
+          "helper_dll_name": "hvnc_abe.dll",
+          "helper_bootstrap_export": "abe_bootstrap",
+          "helper_mailbox_export": "g_abe_scratch",
+          "browser_process_name_block": "chrome.exe\\0brave.exe\\0msedge.exe\\0avastbrowser.exe",
+          "helper_dll_sha256": "fd08fd154a8690edf60f3e8eeac6e0a3121fd1021ab65fd3437b07e6b8590572",
+          "roles": {
+            "http": "live C2 on the port given in the entry; path = WebSocket upgrade path",
+            "password": "build token, body of the first type 2 message after the upgrade",
+            "identifier": "build tag, also version-info name"
+          }
+        }
+      }
+    },
+    "fd08fd154a8690edf60f3e8eeac6e0a3121fd1021ab65fd3437b07e6b8590572": {
+      "note": "helper DLL alone (21 KB), as carved from the agent",
+      "config": {
+        "family": "TarnRat",
+        "other": {
+          "helper_dll_name": "hvnc_abe.dll",
+          "helper_bootstrap_export": "abe_bootstrap",
+          "helper_mailbox_export": "g_abe_scratch",
+          "browser_process_name_block": "chrome.exe\\0brave.exe\\0msedge.exe\\0avastbrowser.exe"
+        }
+      }
+    }
+  }
+}

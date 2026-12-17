@@ -1,0 +1,2 @@
+pefile==2024.8.26  # overlordrat_extractor.py: .data and .rdata sections, pointer to file offset mapping
+maco==1.4.0  # overlordrat_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

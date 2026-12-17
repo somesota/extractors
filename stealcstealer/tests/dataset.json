@@ -1,0 +1,51 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes; decoded_strings given as count and SHA256 of json.dumps(list, ensure_ascii=False)",
+  "builds": {
+    "33a52c9e27031402596eb6fa9e62bcfcfb81a77696cca2fa23f1602bfdc5ba93": {
+      "note": "x64 MSVC build: one HTTPS C2 URL among 268 table strings; the URL entry and its path entry are joined",
+      "family": "StealcStealer",
+      "http": [
+        {
+          "uri": "https://proxy.mailverifycenter.com/",
+          "protocol": "https",
+          "hostname": "proxy.mailverifycenter.com",
+          "path": "/",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "usage": "c2",
+          "port": 443
+        }
+      ],
+      "campaign_id": [
+        "mailverifyycenter_payload"
+      ],
+      "encryption": [
+        {
+          "algorithm": "RC4",
+          "key": "kjt9h9cf4vCbvuZX9e",
+          "usage": "config"
+        },
+        {
+          "algorithm": "RC4",
+          "key": "eORih88Z8RVrAlm65QKf",
+          "usage": "communication"
+        }
+      ],
+      "other": {
+        "excluded_language_ids": [
+          "0x419",
+          "0x422",
+          "0x423",
+          "0x43f",
+          "0x443"
+        ],
+        "expiry_date": "18/10/2026",
+        "expiry_date_format": "%d/%m/%Y"
+      },
+      "decoded_strings_count": 268,
+      "decoded_strings_sha256": "89273812ce6db00471fa010257e967a13cceff6a10e7ca867bcc41344b9d355f"
+    }
+  }
+}

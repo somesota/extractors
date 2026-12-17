@@ -1,0 +1,3 @@
+dnfile==0.18.0  # pruvafarmbotnet_extractor.py: manifest resources and CustomAttribute rows of the agent assembly
+pefile==2024.8.26  # pruvafarmbotnet_extractor.py: PEFormatError of a non-PE input (dnfile is built on pefile)
+maco==1.4.0  # pruvafarmbotnet_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

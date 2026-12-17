@@ -1,0 +1,17 @@
+{
+  "format": "expected unpack result per real file, keyed by SHA256 of the file; children as sha256: size in bytes; no sample bytes",
+  "builds": {
+    "2d751d8262710815a495fe28ed8eb221cd050228fd1e4ad0e9031c43015b0e7c": {
+      "note": "x64 injector EXE: stealer DLL XORed with a 256-byte key in .rdata, key stored right after the blob",
+      "status": "unpacked",
+      "children": {
+        "e4d57f8b22ff4cee73fa6fc773dde66ab43cdce1fa44017d9fa44089d3479416": 1732096
+      }
+    },
+    "e4d57f8b22ff4cee73fa6fc773dde66ab43cdce1fa44017d9fa44089d3479416": {
+      "note": "the decoded stealer DLL: same toolkit code, no XORed blob, nothing written",
+      "status": "not_applicable",
+      "children": {}
+    }
+  }
+}

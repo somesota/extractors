@@ -1,0 +1,3 @@
+pefile==2024.8.26  # remusstealer_extractor.py: non-executable sections of the PE
+pycryptodome==4.5.0  # remusstealer_extractor.py: ChaCha20 (Crypto namespace) of the C2 table
+maco==1.4.0  # remusstealer_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

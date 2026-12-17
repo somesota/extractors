@@ -1,0 +1,3 @@
+pefile==2024.8.26  # arxcrypter_unpacker.py: stub and payload headers, reads by RVA
+capstone==5.0.9  # arxcrypter_unpacker.py: operands of the decrypt call site and the cipher's lea instructions
+maco==1.4.0  # arxcrypter_maco_unpacker.py: Extractor class and ExtractorModel (guarded import)

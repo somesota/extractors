@@ -1,0 +1,3 @@
+pefile==2024.8.26  # tarnrat_extractor.py: sections, RVA reads, embedded helper headers, export directory
+cryptography==50.0.2  # tarnrat_extractor.py: Ed25519 verification that identifies the operator signing key
+maco==1.4.0  # tarnrat_maco_extractor.py: Extractor class and ExtractorModel (guarded import)

@@ -1,0 +1,18 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes. Values not for public release (the download header value, the string key base) are given as the SHA256 of their text.",
+  "builds": {
+    "05e750c0cf9b2d416712ce54b7a8cf20660627de48645f55ad0014d04a267b80": {
+      "note": "509,736 B PE32+ Zig build: 3 decryptor copies, 50 call-site strings, 20-entry driver table.",
+      "http": [
+        {"uri": "https://unostroagesdeel.cc/files/win4c.exe", "hostname": "unostroagesdeel.cc", "usage": "download", "header_names": ["X-Storage-Key"]},
+        {"uri": "https://msdl.microsoft.com/download/symbols/", "hostname": "msdl.microsoft.com", "usage": "other", "user_agent": "Microsoft-Symbol-Server/10.1700.661.0"}
+      ],
+      "header_value_sha256": "4b4c46e55094afad879e29f6475561e2f399efb7f39cb9df88bd79005c26411a",
+      "key_base_sha256": "74383fd64ca95fa886a614a84f13dd808d5f852b076e5a89cb2e88a780564cb5",
+      "decoded_strings_count": 70,
+      "targeted_security_drivers_count": 20,
+      "vulnerable_driver_device": ["\\\\.\\PdFwKrnl"],
+      "command_line_flags": ["-t", "-s", "--no-suspend", "--no-token", "--no-load", "--no-elevate", "-u", "-h"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "expected config per real build, keyed by SHA256 of the build; no sample bytes; key material stored as SHA256 of the value",
+  "builds": {
+    "9b316a492b05f8ca06be4dd4158b33305f91b43a4879e61a25cd85f065e47455": {
+      "note": "string-VM x64 build, self-claim version 2.8 (version 2 line), 834 getters decoded. web.telegram.org is the browser-storage origin of the Telegram Web session collector, a stealer target, not infrastructure.",
+      "campaign_id": ["903ac24fcd9670b9ef2e674243d550d8"],
+      "version": "2.8",
+      "http": [
+        {"uri": "https://www.pinterest.com/m1duus", "protocol": "https", "hostname": "www.pinterest.com", "path": "/m1duus", "usage": "dead_drop_resolver", "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Safari/537.36 Edg/144.0.0.0"},
+        {"uri": "https://web.telegram.org", "protocol": "https", "hostname": "web.telegram.org", "usage": "other"}
+      ],
+      "marker": "x4tte",
+      "aes_key_sha256": "a361888de30f7ac64f0710c394b6fab086c5f8a57cc6bea05dcc974595b78ce1",
+      "enc_seed_sha256": "2de380c59a6f48a8d0589bc0ffd64a5cc8faa01c87a69e5a9f1ec9777eb74cbe",
+      "decoded_strings_count": 7,
+      "url_role_starts": {
+        "https://www.pinterest.com/m1duus": "dead drop resolver",
+        "https://web.telegram.org": "stealer target"
+      }
+    }
+  }
+}

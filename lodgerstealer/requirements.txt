@@ -1,0 +1,2 @@
+pefile==2024.8.26  # lodgerstealer_extractor.py: sections, reads by RVA, decoded payload header and export directory
+maco==1.4.0  # lodgerstealer_maco_extractor.py: Extractor class and ExtractorModel (guarded import)
