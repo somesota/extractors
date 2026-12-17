@@ -36,14 +36,36 @@ Each folder has its own `README.md` (how it works, how to run it, its limits), `
 `goflateloader/` also has an `OUTPUT.md` (the fields of the result).
 
 ## Run
-With MACO installed, in an isolated environment, since the input is malware:
+The input is malware: run in an isolated environment. Install the pins of the module first:
 ```
 pip install -r <folder>/requirements.txt
-maco <folder> <file> --pretty
-maco <folder> <file> --binarydir <dir> --pretty      # also writes the children of an unpacker
 ```
-Each module can also run on its own, without MACO: see its README. The `upx` and `innosetup` modules need the `upx`
-and `innoextract` programs.
+
+**On its own.** Each module is a plain Python program that needs no MACO. It prints its result as JSON.
+```
+python3 -I <folder>/<family>_extractor.py <file>
+python3 -I <folder>/<family>_unpacker.py <file> --output-dir <dir>
+```
+
+| Program | Gives | Exit codes |
+|---|---|---|
+| `<family>_extractor.py` | the configuration, on standard output | `0` extracted, `10` not this family, `2` usage |
+| `<family>_unpacker.py` | the children, written in `<dir>` and named by their SHA256, and a verdict on standard output | `0` unpacked, `10` identified but nothing recovered, `11` not applicable, `12` refused by a limit, `13` failed, `2` usage |
+
+A module that gives both a config and children has the two programs: run each one.
+Options of some modules:
+- `--resolve` (`gcleanerloader`, `lodgerstealer`, `vidarstealer`): also fetch the dead drop named in the config. Off by
+  default; it is the only network access. A failed fetch gives exit code `13` and does not change the rest of the result.
+- `--ip <IPv4>` (`ipboundcrypter`): the public address of the victim host, which is the decryption key.
+- `--max-children`, `--timeout-seconds`, `--verbose` (every unpacker).
+
+The `upx` and `innosetup` modules call the `upx` and `innoextract` programs, which must be installed.
+
+**With MACO.** The same modules as a library, the way a pipeline loads them. The YARA rule of the class decides if it runs.
+```
+maco <folder> <file> --pretty
+maco <folder> <file> --binarydir <dir> --pretty      # also writes the children
+```
 
 ## Folder layout
 ```

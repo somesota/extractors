@@ -66,7 +66,7 @@ class MuzzleLoaderExtractor(Extractor):
     family = FAMILY
     author = "somesota"
     last_modified = "2026-12-17"
-    sharing = "TLP:AMBER"  # the config holds the per-build string key base and download header
+    sharing = "TLP:CLEAR"
     yara_rule = YARA_RULE
 
     def run(self, stream: BinaryIO, matches: list) -> Any:

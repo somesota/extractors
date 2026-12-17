@@ -67,7 +67,7 @@ class TarnRatExtractor(Extractor):
     family = FAMILY
     author = "somesota"
     last_modified = "2026-12-17"
-    sharing = "TLP:AMBER"  # the config holds the build token and the operator signing key
+    sharing = "TLP:CLEAR"
     yara_rule = YARA_RULE
 
     def run(self, stream: BinaryIO, matches: list) -> Any:

@@ -96,7 +96,6 @@ python3 -I tarnrat_extractor.py FILE      # prints the full config as JSON
 The `yara_rule` gate (`tarnrat_agent_or_helper`) needs MZ, below 8 MB, and either the helper's export-name block
 (`hvnc_abe.dll\0abe_bootstrap\0g_abe_scratch\0`, present in the helper and in the agent that carries it) or more than
 20 of each inline string-decoder anchor (the `movabs` of `0x9e3779b97f4a7c15` and the 13/7/17 shift step).
-The wrapper's `sharing` is `TLP:AMBER`: the config holds the build token and the operator signing key.
 
 ## Tests of the extractor
 `tests/make_fixture.py OUT_DIR` writes synthetic PE32+ files: `agent.bin` (fabricated records, port 8443, decoder

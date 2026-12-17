@@ -38,7 +38,7 @@ class OverlordRatExtractor(Extractor):
     family = FAMILY
     author = "somesota"
     last_modified = "2026-12-04"
-    sharing = "TLP:AMBER"  # the config holds the per-build agent token that authenticates to the C2
+    sharing = "TLP:CLEAR"
     yara_rule = YARA_RULE
 
     def run(self, stream: BinaryIO, matches: list) -> Any:

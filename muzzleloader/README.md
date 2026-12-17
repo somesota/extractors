@@ -73,8 +73,7 @@ No dead drop: no `--resolve`, no network. The `yara_rule` gate (`MuzzleLoader_fa
 needs MZ, a file under 2 MB, the decryptor prologue (RIP displacements wildcarded) and one of the two DJB2 API-hash
 loops (seed 0x1505).
 
-The output holds per-build secrets (the string key base and the download header value): the wrapper declares
-`sharing = "TLP:AMBER"`.
+The output holds per-build secrets: the string key base and the download header value.
 
 ## Tests of the extractor
 - `tests/make_fixture.py OUT [--negative | --plaintext]`: synthetic PE32+ with one decryptor, seven call sites and a

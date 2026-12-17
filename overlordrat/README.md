@@ -66,7 +66,6 @@ The `yara_rule` gate needs MZ, below 80 MB, and five of six operator command nam
 `winre_uninstall`, `plugin_load_http`, `agent_update`, `backstage_start_browser_injected`,
 `desktop_encoder_capabilities`), or the linker-adjacent run `client_logs_requestclipboard_sync_stop` plus three of
 them. They are family code, plaintext in the Go string data, so a build with other defaults still fires.
-The wrapper's `sharing` is `TLP:AMBER`: the config holds the per-build agent token.
 
 ## Tests (no sample bytes)
 `tests/make_fixture.py OUT [--raw-list] [--negative]`: a synthetic PE32+ with `.text`, `.data` (two unrelated headers,
